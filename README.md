@@ -1,0 +1,70 @@
+# TechFlow — Plataforma de Cursos Acessível (MVP)
+
+Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**  
+**Curso:** Tecnologia em Sistemas para Internet (TSI)  
+**Professor:** José Bringel Filho  
+**Repositório:** [github.com/VitorLucas007/techflow](https://github.com/VitorLucas007/techflow)  
+**Modalidade:** Implementação Funcional (MVP em HTML5, CSS3 e JavaScript)
+
+---
+
+## 1. Definição do Problema e do Contexto
+
+### Serviço ou sistema escolhido: TechFlow — MVP de uma plataforma web de cursos livres e capacitação profissional.
+
+- Problema investigado: Plataformas educacionais frequentemente apresentam barreiras que impedem usuários com diferentes necessidades e dispositivos de pesquisar cursos e concluir matrículas de forma autônoma. Entre os problemas recorrentes estão menus e filtros dependentes de mouse, falta de hierarquia semântica, baixo contraste, vídeos sem alternativas textuais e formulários que apagam os dados ou exibem erros genéricos quando há falha no preenchimento.
+
+- Tarefa principal demonstrável: Localizar um curso de interesse no catálogo por meio de busca/filtros (index.html), consultar os detalhes e a ementa na página do curso (curso.html) e concluir a inscrição pelo formulário de matrícula (inscricao.html).
+
+- Usuários envolvidos: Estudantes, profissionais em transição de carreira e trabalhadores em busca de atualização, com diferentes níveis de familiaridade digital, formas de acesso (teclado, leitor de tela, ampliação, mouse, toque) e condições visuais, motoras ou cognitivas.
+
+- Dispositivos e contextos de uso: Acesso via computador/notebook (uso de teclado, leitor de tela ou navegador com zoom ampliado) e via smartphone em ambientes variados, como transporte público com iluminação intensa ou em casa à noite.
+
+- Limitações existentes (escopo do MVP): O sistema simula o fluxo completo no front-end (HTML, CSS e JavaScript), sem integração com banco de dados real ou gateway de pagamento; os cursos e a confirmação de matrícula utilizam dados fictícios para demonstração e validação de acessibilidade.
+
+- Justificativa da escolha: A educação digital é um serviço essencial de inclusão social e profissional. O fluxo escolhido reúne desafios reais e variados de acessibilidade web — navegação estruturada, filtros dinâmicos, multimídia, acordeão e validação de formulários — permitindo aplicar e testar requisitos concretos dentro do prazo da disciplina.
+
+---
+
+## 2. Personas
+
+| Persona 1 | Mariana Souza (34 anos) — Baixa visão |
+| ------ | ------- |
+| Perfil e contexto | Analista administrativa em uma empresa de logística, estuda à noite em casa para migrar para a área de Análise de Dados. |
+| Objetivos | Encontrar um curso introdutório de dados com carga horária compatível com sua rotina, ler os tópicos da ementa com conforto visual e concluir a matrícula de forma independente. |
+| Tarefas no sistema | Filtrar cursos por categoria, consultar a página de detalhes (incluindo vídeo introdutório e módulos da ementa) e preencher o formulário de inscrição. |
+| Habilidades e preferências | Boa fluência digital. Prefere interfaces limpas, com alto contraste, tipografia legível, informações que não dependam apenas de cor e páginas que se reorganizem bem quando ampliadas, evitando fadiga visual. |
+| Formas de acesso | Por ter baixa visão, acessa o computador com zoom do navegador entre 200% e 300% e utiliza o smartphone com fonte do sistema no tamanho máximo e alto contraste ativado. Quando está com cansaço visual, recorre à leitura em voz alta do sistema/leitor de tela para textos longos. |
+
+| Persona 2 | Roberto Lima (58 anos) — Tremores nas mãos |
+| ------ | ------ |
+| Perfil e contexto | Técnico em manutenção industrial em fase de transição para consultoria autônoma. Costuma pesquisar cursos no computador de casa à noite ou pelo celular em momentos de pausa. |
+| Objetivos | Localizar um curso prático de planilhas e gestão, verificar os pré-requisitos e finalizar a inscrição sem cometer erros acidentais ou perder o que já digitou. |
+| Tarefas no sistema | Pesquisar no catálogo, abrir os módulos da ementa para avaliar o conteúdo e preencher os dados cadastrais na tela de matrícula. |
+| Habilidades e preferências | Familiaridade intermediária com a web. Prefere linguagem direta, formulários curtos que preservem os dados preenchidos, botões amplos e espaçados e zero pressão de tempo (sem contadores regressivos). |
+| Formas de acesso | Apresenta tremores nas mãos que dificultam movimentos de precisão fina com o mouse e toques em ícones pequenos no celular. No computador, navega prioritariamente pelo teclado (Tab, Shift+Tab, Enter, Espaço e setas), dependendo de um indicador de foco altamente visível e de uma ordem lógica de tabulação. |
+---
+
+## 3. Integrantes e Divisão de Responsabilidades
+
+| Integrante | Frente Principal | Entregas |
+| :--- | :--- | :--- |
+| **Lucas** | Criação das personas, criação do esqueleto das paginas |  Entrega das personas e esqueleto HTML das paginas |
+| **João** | |
+| **Vitor** | |
+| **Luis** | |
+| **Márcio** | |
+
+---
+
+## 4. Metodologia SCRUM
+
+| Sprint | Oque foi feito | Data |
+| :---- | :------ | :----- |
+| Sprint 1 | Primeira reunião presencial para definir qual o sistema a ser feito | 23/11/2026 |
+| Sprint 2 | ----- | ----- |
+| Sprint 3 | ----- | ----- |
+| Sprint 4 | ----- | ----- |
+
+---
+
