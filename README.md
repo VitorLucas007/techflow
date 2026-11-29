@@ -14,7 +14,7 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 
 - Problema investigado: Plataformas educacionais frequentemente apresentam barreiras que impedem usuários com diferentes necessidades e dispositivos de pesquisar cursos e concluir matrículas de forma autônoma. Entre os problemas recorrentes estão menus e filtros dependentes de mouse, falta de hierarquia semântica, baixo contraste, vídeos sem alternativas textuais e formulários que apagam os dados ou exibem erros genéricos quando há falha no preenchimento.
 
-- Tarefa principal demonstrável: Localizar um curso de interesse no catálogo por meio de busca/filtros (index.html), consultar os detalhes e a ementa na página do curso (curso.html) e concluir a inscrição pelo formulário de matrícula (inscricao.html).
+- Tarefa principal demonstrável: Acessar a plataforma pela página inicial (index.html), realizar cadastro ou login (cadastro.html / login.html), localizar um curso no catálogo (cursos.html), acompanhar uma aula com seus módulos e recursos acessíveis (aula.html) e chegar à confirmação de conclusão (conclusao.html).
 
 - Usuários envolvidos: Estudantes, profissionais em transição de carreira e trabalhadores em busca de atualização, com diferentes níveis de familiaridade digital, formas de acesso (teclado, leitor de tela, ampliação, mouse, toque) e condições visuais, motoras ou cognitivas.
 
