@@ -14,7 +14,7 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 
 - Problema investigado: Plataformas educacionais frequentemente apresentam barreiras que impedem usuários com diferentes necessidades e dispositivos de pesquisar cursos e concluir matrículas de forma autônoma. Entre os problemas recorrentes estão menus e filtros dependentes de mouse, falta de hierarquia semântica, baixo contraste, vídeos sem alternativas textuais e formulários que apagam os dados ou exibem erros genéricos quando há falha no preenchimento.
 
-- Tarefa principal demonstrável: Acessar a plataforma pela página inicial (index.html), realizar cadastro ou login (cadastro.html / login.html), localizar um curso no catálogo (cursos.html), acompanhar uma aula com seus módulos e recursos acessíveis (aula.html) e chegar à confirmação de conclusão (conclusao.html).
+- Tarefa principal demonstrável: Acessar a plataforma pela página inicial (`index.html`), realizar cadastro ou login (`cadastro.html` / `login.html`), localizar um curso no catálogo (`cursos.html`), acompanhar uma aula com seus módulos e recursos acessíveis (`aula.html`) e chegar à confirmação de conclusão (`conclusao.html`). As páginas ficam em `prototipo-ou-sistema/`.
 
 - Usuários envolvidos: Estudantes, profissionais em transição de carreira e trabalhadores em busca de atualização, com diferentes níveis de familiaridade digital, formas de acesso (teclado, leitor de tela, ampliação, mouse, toque) e condições visuais, motoras ou cognitivas.
 
@@ -50,10 +50,10 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 | Integrante | Frente Principal | Entregas |
 | :--- | :--- | :--- |
 | **Lucas** | Criação das personas, criação do esqueleto das paginas |  Entrega das personas e esqueleto HTML das paginas |
-| **João** | |
-| **Vitor** | |
-| **Luis** | |
-| **Márcio** | |
+| **João** | JavaScript e componentes dinâmicos (arquivos em `prototipo-ou-sistema/js/`) | `formulario.js`: validação acessível de login, cadastro e avaliação da aula (erro por campo, resumo com foco, `aria-invalid`/`aria-describedby`, dados preservados). `filtro-cursos.js`: filtro de cursos sem acento/maiúscula, com resultado anunciado em região `aria-live` e botão "Limpar busca". Também: reorganização das pastas conforme a seção 11 da proposta |
+| **Vitor** | Diagnóstico, requisitos e testes | Matriz de 15 problemas, requisitos verificáveis, plano e registro de testes, evidências e matriz de priorização |
+| **Luis** | HTML semântico e CSS (contraste, foco, responsividade) | Correções de semântica, landmarks, foco visível e zoom em todas as páginas; relatório técnico |
+| **Márcio** | Conteúdo multimídia e apresentação | Vídeo com legendas e transcrição, textos alternativos, imagens e ícones; apresentação oral |
 
 ---
 
@@ -68,3 +68,14 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 
 ---
 
+## 5. Estrutura de Pastas
+
+Segue a seção 11 da proposta. O sistema fica em `prototipo-ou-sistema/` (HTML na raiz, `css/`, `js/` e `assets/`). As demais pastas recebem os entregáveis do grupo: `personas/`, `jornada-e-fluxo/`, `requisitos/`, `diagnostico/`, `evidencias/` (teclado, zoom, contraste, ferramenta, outras), `diario-individual/` e `ficha-individual/`. A proposta original fica em `docs/`. As pastas vazias têm um `.gitkeep` apenas para o Git versioná-las.
+
+---
+
+## 6. Uso de Inteligência Artificial
+
+Conforme a seção 13 da proposta: foi usada a ferramenta Claude Code (Anthropic) como apoio. Finalidade: reorganização das pastas e escrita inicial de `formulario.js` e `filtro-cursos.js`, com os atributos `data-*` e `<script>` adicionados nos HTML. As alterações foram revisadas por João Victor, que responde pela autoria e pelos testes.
+
+---

@@ -6,7 +6,7 @@
     <title>Assistindo Curso - TechFlow</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="assets/styles.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
 </head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
     <header class="sticky-top">
@@ -102,7 +102,7 @@
                     <div class="card border-0 shadow-sm mb-4">
                         <div class="card-body p-4">
                             <h3 class="h5 fw-bold mb-4">Avaliação e Feedback do Curso</h3>
-                            <form action="#" method="post">
+                            <form action="#" method="post" data-validar data-sucesso="Avaliação enviada. Obrigado pelo seu feedback!">
                                 <div class="mb-3">
                                     <label for="nota" class="form-label fw-medium">Sua nota para este curso</label>
                                     <select class="form-select" id="nota" name="nota" required>
@@ -163,5 +163,6 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/formulario.js"></script>
 </body>
 </html>
