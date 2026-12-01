@@ -69,10 +69,3 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 
 Segue a seção 11 da proposta. O sistema fica em `prototipo-ou-sistema/` (HTML na raiz, `css/`, `js/` e `assets/`). As demais pastas recebem os entregáveis do grupo: `personas/`, `jornada-e-fluxo/`, `requisitos/`, `diagnostico/`, `evidencias/` (teclado, zoom, contraste, ferramenta, outras), `diario-individual/` e `ficha-individual/`. A proposta original fica em `docs/`. As pastas vazias têm um `.gitkeep` apenas para o Git versioná-las.
 
----
-
-## 6. Uso de Inteligência Artificial
-
-Conforme a seção 13 da proposta: foi usada a ferramenta Claude Code (Anthropic) como apoio. Finalidade: reorganização das pastas e escrita inicial de `formulario.js` e `filtro-cursos.js`, com os atributos `data-*` e `<script>` adicionados nos HTML. As alterações foram revisadas por João Victor, que responde pela autoria e pelos testes.
-
----
