@@ -4,12 +4,12 @@
     --bs-primary-text-emphasis: #07546a;
     --bs-primary-bg-subtle: #dff5f7;
     --bs-primary-border-subtle: #a9e3e8;
-    --bs-success: #13a887;
-    --bs-success-rgb: 19, 168, 135;
+    --bs-success: #0b7a62;
+    --bs-success-rgb: 11, 122, 98;
     --bs-success-text-emphasis: #08745d;
     --bs-success-bg-subtle: #ddf7ef;
     --bs-success-border-subtle: #a9ead5;
-    --bs-link-color: #087f9c;
+    --bs-link-color: #066178;
     --bs-link-hover-color: #07546a;
     --bs-tertiary-bg: #f3f8fa;
     --bs-tertiary-bg-rgb: 243, 248, 250;
@@ -36,10 +36,10 @@ body {
 }
 
 .btn-success {
-    --bs-btn-bg: #13a887;
-    --bs-btn-border-color: #13a887;
-    --bs-btn-hover-bg: #08745d;
-    --bs-btn-hover-border-color: #08745d;
+    --bs-btn-bg: #0b7a62;
+    --bs-btn-border-color: #0b7a62;
+    --bs-btn-hover-bg: #08594a;
+    --bs-btn-hover-border-color: #08594a;
 }
 
 .brand-logo {
@@ -61,4 +61,151 @@ body {
 
 .landing-hero .text-body-secondary {
     color: rgba(255, 255, 255, .78) !important;
+}
+
+.text-primary { color: #066178 !important; }
+
+/* ===== Acessibilidade ===== */
+
+/* Foco visível e grosso (teclado) */
+:focus-visible {
+    outline: 3px solid #0b3d91 !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 6px #fff !important;
+}
+
+/* Link "Pular para o conteúdo" */
+.skip-link {
+    position: fixed;
+    top: .5rem;
+    left: .5rem;
+    z-index: 2000;
+    padding: .75rem 1.25rem;
+    background: #082e4f;
+    color: #fff;
+    font-weight: 600;
+    border-radius: .5rem;
+    transform: translateY(-200%);
+}
+.skip-link:focus {
+    transform: none;
+    color: #fff;
+}
+main:focus { outline: none !important; box-shadow: none !important; }
+
+/* Alvos de clique/toque de pelo menos 44x44px */
+.btn,
+.nav-link,
+.navbar-toggler,
+.form-check-input + .form-check-label {
+    min-height: 44px;
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; }
+.navbar-nav { gap: .5rem; }
+.form-check-input { width: 1.4em; height: 1.4em; }
+
+/* Painel de acessibilidade */
+.a11y-toggle {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1090;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 1.6rem;
+    box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .35);
+}
+.a11y-panel {
+    position: fixed;
+    right: 1rem;
+    bottom: 5.5rem;
+    z-index: 1090;
+    width: min(22rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    background: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    border: 2px solid #082e4f;
+    border-radius: .75rem;
+    box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .35);
+}
+.a11y-panel[hidden] { display: none; }
+.a11y-panel .btn-group .btn { flex: 1; }
+
+/* Tamanho do texto (rem do Bootstrap acompanha o html) */
+html[data-a11y-fonte="1"] { font-size: 112.5%; }
+html[data-a11y-fonte="2"] { font-size: 125%; }
+html[data-a11y-fonte="3"] { font-size: 150%; }
+html[data-a11y-fonte="4"] { font-size: 175%; }
+html[data-a11y-fonte="5"] { font-size: 200%; }
+
+/* Botões e campos maiores e mais espaçados */
+html.a11y-alvos-grandes .btn,
+html.a11y-alvos-grandes .nav-link,
+html.a11y-alvos-grandes .form-control,
+html.a11y-alvos-grandes .form-select { min-height: 56px; padding-top: .75rem; padding-bottom: .75rem; }
+html.a11y-alvos-grandes .navbar-nav { gap: 1rem; }
+html.a11y-alvos-grandes .accordion-button { min-height: 64px; }
+html.a11y-alvos-grandes .form-check-input { width: 1.8em; height: 1.8em; }
+
+/* Tema escuro */
+html[data-bs-theme="dark"] body { background-color: #121a1f !important; }
+html[data-bs-theme="dark"] {
+    --bs-link-color: #7fd6ea;
+    --bs-link-hover-color: #b5ecf7;
+}
+html[data-bs-theme="dark"] .text-primary { color: #7fd6ea !important; }
+html[data-bs-theme="dark"] .text-success { color: #5fd9b8 !important; }
+html[data-bs-theme="dark"] .btn-outline-primary { --bs-btn-color: #7fd6ea; --bs-btn-border-color: #7fd6ea; --bs-btn-hover-color: #000; --bs-btn-hover-bg: #7fd6ea; }
+html[data-bs-theme="dark"] :focus-visible { outline-color: #ffd54a !important; box-shadow: 0 0 0 6px #000 !important; }
+html[data-bs-theme="dark"] .a11y-panel { border-color: #7fd6ea; }
+
+/* Alto contraste: preto, branco e amarelo; bordas sempre visíveis */
+html.a11y-contraste-alto { --bs-body-bg: #000; --bs-body-color: #fff; --bs-link-color: #ffeb3b; --bs-link-hover-color: #fff; --bs-border-color: #fff; --bs-secondary-color: #fff; --bs-tertiary-bg: #000; --bs-secondary-bg: #000; }
+html.a11y-contraste-alto body,
+html.a11y-contraste-alto .bg-body,
+html.a11y-contraste-alto .bg-body-tertiary,
+html.a11y-contraste-alto .bg-white,
+html.a11y-contraste-alto .card,
+html.a11y-contraste-alto .accordion-item,
+html.a11y-contraste-alto .accordion-button,
+html.a11y-contraste-alto .list-group-item,
+html.a11y-contraste-alto .form-control,
+html.a11y-contraste-alto .form-select,
+html.a11y-contraste-alto .landing-hero { background: #000 !important; color: #fff !important; background-image: none !important; }
+html.a11y-contraste-alto .card,
+html.a11y-contraste-alto .form-control,
+html.a11y-contraste-alto .form-select,
+html.a11y-contraste-alto .accordion-item,
+html.a11y-contraste-alto .navbar,
+html.a11y-contraste-alto .btn { border: 2px solid #fff !important; }
+html.a11y-contraste-alto a:not(.btn),
+html.a11y-contraste-alto .text-primary,
+html.a11y-contraste-alto .text-success,
+html.a11y-contraste-alto .text-body-secondary,
+html.a11y-contraste-alto .text-secondary,
+html.a11y-contraste-alto .text-muted,
+html.a11y-contraste-alto .navbar-brand,
+html.a11y-contraste-alto .nav-link { color: #ffeb3b !important; text-decoration: underline; }
+html.a11y-contraste-alto .text-body-secondary,
+html.a11y-contraste-alto .text-secondary,
+html.a11y-contraste-alto .text-muted { color: #fff !important; text-decoration: none; }
+html.a11y-contraste-alto .btn-primary,
+html.a11y-contraste-alto .btn-success { background: #ffeb3b !important; color: #000 !important; border-color: #fff !important; }
+html.a11y-contraste-alto .btn-outline-primary,
+html.a11y-contraste-alto .btn-outline-secondary { background: #000 !important; color: #fff !important; }
+html.a11y-contraste-alto .badge,
+html.a11y-contraste-alto [class*="-subtle"] { background: #000 !important; color: #fff !important; border: 1px solid #fff; }
+html.a11y-contraste-alto :focus-visible { outline-color: #ffeb3b !important; box-shadow: 0 0 0 6px #000 !important; }
+html.a11y-contraste-alto .a11y-panel { border-color: #fff; }
+html.a11y-contraste-alto .a11y-toggle { background: #ffeb3b !important; color: #000 !important; border: 3px solid #fff !important; }
+
+/* Menos movimento (preferência do sistema ou do painel) */
+html.a11y-menos-movimento *,
+html.a11y-menos-movimento *::before,
+html.a11y-menos-movimento *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

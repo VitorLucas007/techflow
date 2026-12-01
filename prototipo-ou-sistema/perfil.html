@@ -7,8 +7,10 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="css/styles.css" rel="stylesheet">
+    <script src="js/acessibilidade.js"></script>
 </head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
     <header class="sticky-top">
         <nav class="navbar navbar-expand-lg bg-body border-bottom shadow-sm">
             <div class="container">
@@ -26,14 +28,14 @@
                         <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
                         <li class="nav-item"><a class="nav-link" href="cursos.html">Cursos</a></li>
                         <li class="nav-item"><a class="nav-link active" aria-current="page" href="perfil.html">Meu Perfil</a></li>
-                        <li class="nav-item"><a class="btn btn-outline-secondary btn-sm px-3 mt-2 mt-lg-0" href="login.html"><i class="bi bi-box-arrow-right me-1"></i>Sair</a></li>
+                        <li class="nav-item"><a class="btn btn-outline-secondary px-3 mt-2 mt-lg-0" href="login.html"><i class="bi bi-box-arrow-right me-1"></i>Sair</a></li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
 
-    <main class="flex-grow-1 py-5">
+    <main id="conteudo" tabindex="-1" class="flex-grow-1 py-5">
         <div class="container">
             <h2 class="fw-bold mb-4">Meu Perfil</h2>
             <div class="row g-4">
@@ -73,7 +75,7 @@
                                     <strong class="d-block">Curso de HTML5 - Fundamentos da Web</strong>
                                     <span class="small text-body-secondary"><i class="bi bi-calendar-check me-1"></i>Concluído em Novembro/2026</span>
                                 </div>
-                                <a class="btn btn-outline-primary btn-sm" href="conclusao.html">Ver comprovante</a>
+                                <a class="btn btn-outline-primary" href="conclusao.html">Ver comprovante</a>
                             </li>
                             <li class="list-group-item d-flex flex-column flex-sm-row align-items-sm-center gap-3 p-4">
                                 <span class="d-inline-flex rounded-3 bg-success-subtle text-success fs-4 p-3"><i class="bi bi-diagram-3"></i></span>
@@ -81,7 +83,7 @@
                                     <strong class="d-block">Algoritmos e Lógica de Programação</strong>
                                     <span class="small text-body-secondary"><i class="bi bi-calendar-check me-1"></i>Concluído em Outubro/2026</span>
                                 </div>
-                                <a class="btn btn-outline-primary btn-sm" href="conclusao.html">Ver comprovante</a>
+                                <a class="btn btn-outline-primary" href="conclusao.html">Ver comprovante</a>
                             </li>
                         </ul>
                     </div>

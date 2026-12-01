@@ -50,7 +50,7 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 | Integrante | Frente Principal | Entregas |
 | :--- | :--- | :--- |
 | **Lucas** | Criação das personas, criação do esqueleto das paginas |  Entrega das personas e esqueleto HTML das paginas |
-| **João** | JavaScript e componentes dinâmicos (arquivos em `prototipo-ou-sistema/js/`) | `formulario.js`: validação acessível de login, cadastro e avaliação da aula (erro por campo, resumo com foco, `aria-invalid`/`aria-describedby`, dados preservados). `filtro-cursos.js`: filtro de cursos sem acento/maiúscula, com resultado anunciado em região `aria-live` e botão "Limpar busca". Também: reorganização das pastas conforme a seção 11 da proposta |
+| **João** | JavaScript e componentes dinâmicos (arquivos em `prototipo-ou-sistema/js/`) | `formulario.js`: validação acessível de login, cadastro e avaliação da aula (erro por campo, resumo com foco, `aria-invalid`/`aria-describedby`, dados preservados). `filtro-cursos.js`: filtro de cursos sem acento/maiúscula, com resultado anunciado em região `aria-live` e botão "Limpar busca". `acessibilidade.js` + `styles.css`: painel de acessibilidade (tamanho do texto, alto contraste, tema escuro, botões maiores, menos movimento), link "Pular para o conteúdo", foco visível e alvos de 44px. Também: reorganização das pastas conforme a seção 11 da proposta |
 | **Vitor** |  |  |
 | **Luis** |  |  |
 | **Márcio** |  |  |
@@ -89,6 +89,7 @@ techflow/
 │   ├── css/
 │   │   └── styles.css
 │   ├── js/
+│   │   ├── acessibilidade.js
 │   │   ├── formulario.js
 │   │   └── filtro-cursos.js
 │   └── assets/
