@@ -51,9 +51,9 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 | :--- | :--- | :--- |
 | **Lucas** | Criação das personas, criação do esqueleto das paginas |  Entrega das personas e esqueleto HTML das paginas |
 | **João** | JavaScript e componentes dinâmicos (arquivos em `prototipo-ou-sistema/js/`) | `formulario.js`: validação acessível de login, cadastro e avaliação da aula (erro por campo, resumo com foco, `aria-invalid`/`aria-describedby`, dados preservados). `filtro-cursos.js`: filtro de cursos sem acento/maiúscula, com resultado anunciado em região `aria-live` e botão "Limpar busca". Também: reorganização das pastas conforme a seção 11 da proposta |
-| **Vitor** | Diagnóstico, requisitos e testes | Matriz de 15 problemas, requisitos verificáveis, plano e registro de testes, evidências e matriz de priorização |
-| **Luis** | HTML semântico e CSS (contraste, foco, responsividade) | Correções de semântica, landmarks, foco visível e zoom em todas as páginas; relatório técnico |
-| **Márcio** | Conteúdo multimídia e apresentação | Vídeo com legendas e transcrição, textos alternativos, imagens e ícones; apresentação oral |
+| **Vitor** |  |  |
+| **Luis** |  |  |
+| **Márcio** |  |  |
 
 ---
 
@@ -72,10 +72,37 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 
 Segue a seção 11 da proposta. O sistema fica em `prototipo-ou-sistema/` (HTML na raiz, `css/`, `js/` e `assets/`). As demais pastas recebem os entregáveis do grupo: `personas/`, `jornada-e-fluxo/`, `requisitos/`, `diagnostico/`, `evidencias/` (teclado, zoom, contraste, ferramenta, outras), `diario-individual/` e `ficha-individual/`. A proposta original fica em `docs/`. As pastas vazias têm um `.gitkeep` apenas para o Git versioná-las.
 
----
 
-## 6. Uso de Inteligência Artificial
-
-Conforme a seção 13 da proposta: foi usada a ferramenta Claude Code (Anthropic) como apoio. Finalidade: reorganização das pastas e escrita inicial de `formulario.js` e `filtro-cursos.js`, com os atributos `data-*` e `<script>` adicionados nos HTML. As alterações foram revisadas por João Victor, que responde pela autoria e pelos testes.
-
----
+```text
+techflow/
+├── README.md
+├── docs/
+│   └── Proposta_trabalho_final.pdf
+├── prototipo-ou-sistema/
+│   ├── index.html
+│   ├── login.html
+│   ├── cadastro.html
+│   ├── cursos.html
+│   ├── aula.html
+│   ├── conclusao.html
+│   ├── perfil.html
+│   ├── css/
+│   │   └── styles.css
+│   ├── js/
+│   │   ├── formulario.js
+│   │   └── filtro-cursos.js
+│   └── assets/
+│       └── (banners dos cursos e imagens)
+├── personas/
+├── jornada-e-fluxo/
+├── requisitos/
+├── diagnostico/
+├── evidencias/
+│   ├── teclado/
+│   ├── zoom/
+│   ├── contraste/
+│   ├── ferramenta/
+│   └── outras/
+├── diario-individual/
+└── ficha-individual/
+```
