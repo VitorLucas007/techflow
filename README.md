@@ -69,3 +69,37 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 
 Segue a seção 11 da proposta. O sistema fica em `prototipo-ou-sistema/` (HTML na raiz, `css/`, `js/` e `assets/`). As demais pastas recebem os entregáveis do grupo: `personas/`, `jornada-e-fluxo/`, `requisitos/`, `diagnostico/`, `evidencias/` (teclado, zoom, contraste, ferramenta, outras), `diario-individual/` e `ficha-individual/`. A proposta original fica em `docs/`. As pastas vazias têm um `.gitkeep` apenas para o Git versioná-las.
 
+
+```text
+techflow/
+├── README.md
+├── docs/
+│   └── Proposta_trabalho_final.pdf
+├── prototipo-ou-sistema/
+│   ├── index.html
+│   ├── login.html
+│   ├── cadastro.html
+│   ├── cursos.html
+│   ├── aula.html
+│   ├── conclusao.html
+│   ├── perfil.html
+│   ├── css/
+│   │   └── styles.css
+│   ├── js/
+│   │   ├── formulario.js
+│   │   └── filtro-cursos.js
+│   └── assets/
+│       └── (banners dos cursos e imagens)
+├── personas/
+├── jornada-e-fluxo/
+├── requisitos/
+├── diagnostico/
+├── evidencias/
+│   ├── teclado/
+│   ├── zoom/
+│   ├── contraste/
+│   ├── ferramenta/
+│   └── outras/
+├── diario-individual/
+└── ficha-individual/
+```
