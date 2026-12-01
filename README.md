@@ -51,9 +51,6 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 | :--- | :--- | :--- |
 | **Lucas** | Criação das personas, criação do esqueleto das paginas |  Entrega das personas e esqueleto HTML das paginas |
 | **João** | JavaScript e componentes dinâmicos (arquivos em `prototipo-ou-sistema/js/`) | `formulario.js`: validação acessível de login, cadastro e avaliação da aula (erro por campo, resumo com foco, `aria-invalid`/`aria-describedby`, dados preservados). `filtro-cursos.js`: filtro de cursos sem acento/maiúscula, com resultado anunciado em região `aria-live` e botão "Limpar busca". Também: reorganização das pastas conforme a seção 11 da proposta |
-| **Vitor** | Diagnóstico, requisitos e testes | Matriz de 15 problemas, requisitos verificáveis, plano e registro de testes, evidências e matriz de priorização |
-| **Luis** | HTML semântico e CSS (contraste, foco, responsividade) | Correções de semântica, landmarks, foco visível e zoom em todas as páginas; relatório técnico |
-| **Márcio** | Conteúdo multimídia e apresentação | Vídeo com legendas e transcrição, textos alternativos, imagens e ícones; apresentação oral |
 
 ---
 
