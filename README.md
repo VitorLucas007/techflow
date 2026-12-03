@@ -62,9 +62,9 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 | Sprint | Oque foi feito | Data |
 | :---- | :------ | :----- |
 | Sprint 1 | Primeira reunião presencial para definir qual o sistema a ser feito | 23/11/2026 |
-| Sprint 2 | ----- | ----- |
-| Sprint 3 | ----- | ----- |
-| Sprint 4 | ----- | ----- |
+| Sprint 2 | Segunda Reunião online analise e reconhecimento dos erros de acessibilidade, organização e distribuição das tarefas | 27/11/2026 |
+| Sprint 3 | Validação das implementações feitas por cada membro do grupo | 30/11/2026 |
+| Sprint 4 | testes finais no projeto e revisão do documento final | 02/12/2026 |
 
 ---
 
@@ -109,12 +109,17 @@ techflow/
 
 ## Erros
 
-| Numero | Problema | Forma que foi resolvido |
-| :------ | ------ | ------ |
-| 1 | Titulos e regioes sem organizaçãos semantica | sasasasa |
-| 2 | Ícones sem nome acessivel | sasasasa |
-| 3 | Imagens sem texto altenativo | sasasasa |
-| 4 | Foco do teclado invisivel | sasasasa |
-| 5 | Campos sem rotulos | sasasasa |
-| 6 | Perda de dados | asasasa |
-| 7 | Mensagens de erro genéricas | sdsds |
+| Numero | Problema | Forma que foi resolvido | Integrante |
+| :------ | ------ | ------ | ----- |
+| 1 | Títulos e regiões sem organizações semântica | Títulos duplicados removidos e a ordem do nível foi concertada | Lucas |
+| 2 | Ícones sem nome acessivel | sasasasa | Lucas |
+| 3 | Imagens sem texto altenativo | sasasasa | Luís |
+| 4 | Foco do teclado invisivel | sasasasa | Luís |
+| 5 | Campos sem rotulos | sasasasa | Marcio |
+| 6 | Perda de dados | asasasa | Vitor |
+| 7 | Mensagens de erro genéricas | sdsds | Lucas |
+| 8 | ssdssdsd | Aumento da fonte | João |
+| 9 | sdsdsdsd | Alto contraste e modo escuro | João |
+| 10 | sdsdsdsdsd | Redução de movimento | João |
+| 11 | Links inacessíveis | dsdsds | Marcio |
+| 12 | Rolagem horizontal | sdsdsds | Vitor |
