@@ -106,3 +106,15 @@ techflow/
 ├── diario-individual/
 └── ficha-individual/
 ```
+
+## Erros
+
+| Numero | Problema | Forma que foi resolvido |
+| :------ | ------ | ------ |
+| 1 | Titulos e regioes sem organizaçãos semantica | sasasasa |
+| 2 | Ícones sem nome acessivel | sasasasa |
+| 3 | Imagens sem texto altenativo | sasasasa |
+| 4 | Foco do teclado invisivel | sasasasa |
+| 5 | Campos sem rotulos | sasasasa |
+| 6 | Perda de dados | asasasa |
+| 7 | Mensagens de erro genéricas | sdsds |
