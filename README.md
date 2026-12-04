@@ -123,3 +123,29 @@ techflow/
 | 10 | sdsdsdsdsd | Redução de movimento | João |
 | 11 | Links inacessíveis | dsdsds | Marcio |
 | 12 | Rolagem horizontal | sdsdsds | Vitor |
+
+### Erro 03 - Imagem sem texto alternativo:
+
+#### - Evidência
+Abaixo segue a imagem que evidencía que determinada imagem no catálogo de cursos não possuía um texto alternativo descritivo, tornando a imagem totalmente ilegível para usuários com problemas de visão e que dependem de leitores de tela
+
+![Demonstração do erro 03](./prototipo-ou-sistema/assets/demonstracao_erro_03.jpg)
+
+O texto alternativo foi adicionado em todas as renderizações de imagem do projeto, segue abaixo a evidência de conserto do erro 03:
+
+#### - Correção
+
+![Resolução do erro 03](./prototipo-ou-sistema/assets/resolucao_erro_03.jpg)
+
+### Erro 04 - Foco do teclado invisível:
+
+Abaixo segue a demonstração de um botão que ao receber foco via teclado não recebia destaque visual, dificultando a navegabilidade do usuário, que perde o fluxo de navegação se perdendo... O vídeo mostra uma simulação do botão recebendo foco, evidênciando que o mesmo não recebe a borda e o destaque da cor, que são obrigatórios, principalmente para botões.
+
+#### - Evidência
+[Clique para acessar o vídeo](./prototipo-ou-sistema/assets/demonstracao_erro_04.mp4)
+
+#### Correção
+
+Abaixo segue a simulação do evento novamente, só que agora com a correção no estilo:
+
+[Clique para acessar o vídeo](./prototipo-ou-sistema/assets/resolucao_erro_04.mp4)
