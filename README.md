@@ -181,11 +181,11 @@ O painel ganhou as opções de alto contraste e de tema escuro:
 ### Erro 10 - Animações sem opção de desligar:
 
 #### - Evidência
-O vídeo mostra a página de cursos: ao passar o mouse (ou focar com o teclado) o card expande com carga horária, nível e o que se aprende, com animação, e não havia como desligá-la.
+O vídeo mostra a página de cursos: ao passar o mouse (ou focar com o teclado) o card cresce para a frente, como nos cards da Netflix, e mostra carga horária, nível e o que se aprende. A animação não podia ser desligada.
 
 [Clique para acessar o vídeo](./prototipo-ou-sistema/assets/demonstracao_erro_10.mp4)
 
 #### - Correção
-O painel ganhou a opção "Reduzir movimento": o card continua mostrando as informações, mas sem animação.
+O painel ganhou a opção "Reduzir movimento": o card não cresce nem anima, mas continua mostrando as informações.
 
 [Clique para acessar o vídeo](./prototipo-ou-sistema/assets/resolucao_erro_10.mp4)
