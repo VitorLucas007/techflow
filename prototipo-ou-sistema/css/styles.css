@@ -65,6 +65,21 @@ body {
 
 .text-primary { color: #066178 !important; }
 
+/* ===== Animações (desligáveis em "Reduzir movimento") ===== */
+.card { transition: transform .3s ease, box-shadow .3s ease; }
+.card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 1rem 2rem rgba(0, 0, 0, .2) !important; }
+
+@keyframes entrada { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.landing-hero .col-lg-9,
+main .card,
+.destaques { animation: entrada .9s ease both; }
+
+@keyframes gradiente { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.landing-hero { background-size: 300% 300%; animation: gradiente 8s ease infinite; }
+
+.destaque-slide[hidden] { display: none; }
+.destaque-slide:not([hidden]) { animation: entrada .8s ease both; }
+
 /* ===== Acessibilidade ===== */
 
 /* Foco visível e grosso (teclado) */
@@ -206,6 +221,8 @@ html.a11y-contraste-alto .a11y-toggle { background: #ffeb3b !important; color: #
 html.a11y-menos-movimento *,
 html.a11y-menos-movimento *::before,
 html.a11y-menos-movimento *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.a11y-menos-movimento .card:hover { transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
+    .card:hover { transform: none !important; }
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

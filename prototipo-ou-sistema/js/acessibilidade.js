@@ -39,6 +39,7 @@
         h.classList.toggle('a11y-alvos-grandes', prefs.alvos);
         h.classList.toggle('a11y-menos-movimento', prefs.movimento);
         h.setAttribute('data-bs-theme', prefs.escuro && !prefs.contraste ? 'dark' : 'light');
+        document.dispatchEvent(new CustomEvent('techflow:preferencias'));
     }
 
     aplicar();
