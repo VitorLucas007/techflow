@@ -50,7 +50,7 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 | Integrante | Frente Principal | Entregas |
 | :--- | :--- | :--- |
 | **Lucas** | Criação das personas, criação do esqueleto das paginas |  Entrega das personas e esqueleto HTML das paginas |
-| **João** | JavaScript e componentes dinâmicos (arquivos em `prototipo-ou-sistema/js/`) | `formulario.js`: validação acessível de login, cadastro e avaliação da aula (erro por campo, resumo com foco, `aria-invalid`/`aria-describedby`, dados preservados). `filtro-cursos.js`: filtro de cursos sem acento/maiúscula, com resultado anunciado em região `aria-live` e botão "Limpar busca". `acessibilidade.js`, `destaques.js` + `styles.css`: painel de acessibilidade (tamanho do texto, alto contraste, tema escuro, botões maiores, menos movimento), link "Pular para o conteúdo", foco visível e alvos de 44px. Também: reorganização das pastas conforme a seção 11 da proposta |
+| **João** | JavaScript e componentes dinâmicos (arquivos em `prototipo-ou-sistema/js/`) | `formulario.js`: validação acessível de login, cadastro e avaliação da aula (erro por campo, resumo com foco, `aria-invalid`/`aria-describedby`, dados preservados). `filtro-cursos.js`: filtro de cursos sem acento/maiúscula, com resultado anunciado em região `aria-live` e botão "Limpar busca". `acessibilidade.js` + `styles.css`: painel de acessibilidade (tamanho do texto, alto contraste, tema escuro, botões maiores, menos movimento), link "Pular para o conteúdo", foco visível e alvos de 44px. Também: reorganização das pastas conforme a seção 11 da proposta |
 | **Vitor** | Estilização funcional dos componentes | Formulação e definição dos estilos das páginas, garantindo os parâmetros de acessibilidade. |
 | **Luis** | Análise inicial dos componentes inconsistentes | Varredura em todos os templates do sistema, procurando por inconsistências e possíveis melhorias  |
 | **Márcio** | Testagem integral | Testagem integral de todos os fluxos e telas da aplicação, tendo em vista o contexto de uso das personas |
@@ -90,7 +90,6 @@ techflow/
 │   │   └── styles.css
 │   ├── js/
 │   │   ├── acessibilidade.js
-│   │   ├── destaques.js
 │   │   ├── formulario.js
 │   │   └── filtro-cursos.js
 │   └── assets/
@@ -123,7 +122,7 @@ techflow/
 | 7 | Mensagens de erro genéricas | sdsds | Lucas |
 | 8 | Texto sem opção de aumento | Botões A−, A e A+ no painel de acessibilidade | João |
 | 9 | Sem alto contraste nem modo escuro | Opções de alto contraste e tema escuro no painel | João |
-| 10 | Animações sem opção de desligar | Opção "Reduzir movimento" no painel | João |
+| 10 | Animação do card de curso sem opção de desligar | Opção "Reduzir movimento" no painel | João |
 | 11 | Links inacessíveis | dsdsds | Marcio |
 | 12 | Rolagem horizontal | sdsdsds | Vitor |
 
@@ -182,11 +181,11 @@ O painel ganhou as opções de alto contraste e de tema escuro:
 ### Erro 10 - Animações sem opção de desligar:
 
 #### - Evidência
-O vídeo mostra as animações da página inicial: fundo do topo em movimento, entrada dos elementos, cartões que sobem ao passar o mouse e carrossel que troca de curso sozinho, sem nenhum jeito de desligar.
+O vídeo mostra a página de cursos: ao passar o mouse (ou focar com o teclado) o card expande com carga horária, nível e o que se aprende, com animação, e não havia como desligá-la.
 
 [Clique para acessar o vídeo](./prototipo-ou-sistema/assets/demonstracao_erro_10.mp4)
 
 #### - Correção
-O painel ganhou a opção "Reduzir movimento", que desliga as animações e a troca automática do carrossel. O carrossel também tem o botão "Pausar rotação" e para sozinho ao receber foco ou mouse.
+O painel ganhou a opção "Reduzir movimento": o card continua mostrando as informações, mas sem animação.
 
 [Clique para acessar o vídeo](./prototipo-ou-sistema/assets/resolucao_erro_10.mp4)

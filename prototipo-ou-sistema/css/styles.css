@@ -65,20 +65,29 @@ body {
 
 .text-primary { color: #066178 !important; }
 
-/* ===== Animações (desligáveis em "Reduzir movimento") ===== */
-.card { transition: transform .3s ease, box-shadow .3s ease; }
-.card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 1rem 2rem rgba(0, 0, 0, .2) !important; }
-
-@keyframes entrada { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
-.landing-hero .col-lg-9,
-main .card,
-.destaques { animation: entrada .9s ease both; }
-
-@keyframes gradiente { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-.landing-hero { background-size: 300% 300%; animation: gradiente 8s ease infinite; }
-
-.destaque-slide[hidden] { display: none; }
-.destaque-slide:not([hidden]) { animation: entrada .8s ease both; }
+/* ===== Animação: card de curso que expande ao passar o mouse / receber foco ===== */
+.curso-card { position: relative; transition: box-shadow .3s ease; }
+.curso-card:hover, .curso-card:focus-within { z-index: 10; box-shadow: 0 1rem 2rem rgba(0, 0, 0, .25) !important; }
+.curso-extra {
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 0;
+    right: 0;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    background: var(--bs-body-bg);
+    border-radius: 0 0 .375rem .375rem;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, .25);
+    transition: max-height .45s ease, visibility 0s linear .45s;
+}
+.curso-card:hover .curso-extra,
+.curso-card:focus-within .curso-extra { max-height: 22rem; visibility: visible; transition: max-height .45s ease, visibility 0s; }
+.curso-extra-conteudo { padding: 1rem 1.5rem 1.5rem; border-top: 1px solid var(--bs-border-color); }
+/* Telas de toque (sem hover): a informação fica sempre visível */
+@media (hover: none) {
+    .curso-extra { position: static; max-height: none; visibility: visible; box-shadow: none; }
+}
 
 /* ===== Acessibilidade ===== */
 
@@ -215,14 +224,13 @@ html.a11y-contraste-alto .badge,
 html.a11y-contraste-alto [class*="-subtle"] { background: #000 !important; color: #fff !important; border: 1px solid #fff; }
 html.a11y-contraste-alto :focus-visible { outline-color: #ffeb3b !important; box-shadow: 0 0 0 6px #000 !important; }
 html.a11y-contraste-alto .a11y-panel { border-color: #fff; }
+html.a11y-contraste-alto .curso-extra { background: #000 !important; border: 2px solid #fff; }
 html.a11y-contraste-alto .a11y-toggle { background: #ffeb3b !important; color: #000 !important; border: 3px solid #fff !important; }
 
 /* Menos movimento (preferência do sistema ou do painel) */
 html.a11y-menos-movimento *,
 html.a11y-menos-movimento *::before,
 html.a11y-menos-movimento *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-html.a11y-menos-movimento .card:hover { transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
-    .card:hover { transform: none !important; }
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
