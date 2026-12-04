@@ -51,9 +51,9 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 | :--- | :--- | :--- |
 | **Lucas** | Criação das personas, criação do esqueleto das paginas |  Entrega das personas e esqueleto HTML das paginas |
 | **João** | JavaScript e componentes dinâmicos (arquivos em `prototipo-ou-sistema/js/`) | `formulario.js`: validação acessível de login, cadastro e avaliação da aula (erro por campo, resumo com foco, `aria-invalid`/`aria-describedby`, dados preservados). `filtro-cursos.js`: filtro de cursos sem acento/maiúscula, com resultado anunciado em região `aria-live` e botão "Limpar busca". `acessibilidade.js` + `styles.css`: painel de acessibilidade (tamanho do texto, alto contraste, tema escuro, botões maiores, menos movimento), link "Pular para o conteúdo", foco visível e alvos de 44px. Também: reorganização das pastas conforme a seção 11 da proposta |
-| **Vitor** |  |  |
-| **Luis** |  |  |
-| **Márcio** |  |  |
+| **Vitor** | Estilização funcional dos componentes | Formulação e definição dos estilos das páginas, garantindo os parâmetros de acessibilidade. |
+| **Luis** | Análise inicial dos componentes inconsistentes | Varredura em todos os templates do sistema, procurando por inconsistências e possíveis melhorias  |
+| **Márcio** | Testagem integral | Testagem integral de todos os fluxos e telas da aplicação, tendo em vista o contexto de uso das personas |
 
 ---
 
@@ -62,9 +62,9 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 | Sprint | Oque foi feito | Data |
 | :---- | :------ | :----- |
 | Sprint 1 | Primeira reunião presencial para definir qual o sistema a ser feito | 23/11/2026 |
-| Sprint 2 | ----- | ----- |
-| Sprint 3 | ----- | ----- |
-| Sprint 4 | ----- | ----- |
+| Sprint 2 | Segunda Reunião online analise e reconhecimento dos erros de acessibilidade, organização e distribuição das tarefas | 27/11/2026 |
+| Sprint 3 | Validação das implementações feitas por cada membro do grupo | 30/11/2026 |
+| Sprint 4 | testes finais no projeto e revisão do documento final | 02/12/2026 |
 
 ---
 
@@ -107,3 +107,46 @@ techflow/
 ├── diario-individual/
 └── ficha-individual/
 ```
+
+## Erros
+
+| Numero | Problema | Forma que foi resolvido | Integrante |
+| :------ | ------ | ------ | ----- |
+| 1 | Títulos e regiões sem organizações semântica | Títulos duplicados removidos e a ordem do nível foi concertada | Lucas |
+| 2 | Ícones sem nome acessivel | sasasasa | Lucas |
+| 3 | Imagens sem texto altenativo | sasasasa | Luís |
+| 4 | Foco do teclado invisivel | sasasasa | Luís |
+| 5 | Campos sem rotulos | sasasasa | Marcio |
+| 6 | Perda de dados | asasasa | Vitor |
+| 7 | Mensagens de erro genéricas | sdsds | Lucas |
+| 8 | ssdssdsd | Aumento da fonte | João |
+| 9 | sdsdsdsd | Alto contraste e modo escuro | João |
+| 10 | sdsdsdsdsd | Redução de movimento | João |
+| 11 | Links inacessíveis | dsdsds | Marcio |
+| 12 | Rolagem horizontal | sdsdsds | Vitor |
+
+### Erro 03 - Imagem sem texto alternativo:
+
+#### - Evidência
+Abaixo segue a imagem que evidencía que determinada imagem no catálogo de cursos não possuía um texto alternativo descritivo, tornando a imagem totalmente ilegível para usuários com problemas de visão e que dependem de leitores de tela
+
+![Demonstração do erro 03](./prototipo-ou-sistema/assets/demonstracao_erro_03.jpg)
+
+O texto alternativo foi adicionado em todas as renderizações de imagem do projeto, segue abaixo a evidência de conserto do erro 03:
+
+#### - Correção
+
+![Resolução do erro 03](./prototipo-ou-sistema/assets/resolucao_erro_03.jpg)
+
+### Erro 04 - Foco do teclado invisível:
+
+Abaixo segue a demonstração de um botão que ao receber foco via teclado não recebia destaque visual, dificultando a navegabilidade do usuário, que perde o fluxo de navegação se perdendo... O vídeo mostra uma simulação do botão recebendo foco, evidênciando que o mesmo não recebe a borda e o destaque da cor, que são obrigatórios, principalmente para botões.
+
+#### - Evidência
+[Clique para acessar o vídeo](./prototipo-ou-sistema/assets/demonstracao_erro_04.mp4)
+
+#### Correção
+
+Abaixo segue a simulação do evento novamente, só que agora com a correção no estilo:
+
+[Clique para acessar o vídeo](./prototipo-ou-sistema/assets/resolucao_erro_04.mp4)
