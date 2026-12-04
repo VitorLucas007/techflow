@@ -119,9 +119,9 @@ techflow/
 | 5 | Campos sem rotulos | sasasasa | Marcio |
 | 6 | Perda de dados | asasasa | Vitor |
 | 7 | Mensagens de erro genéricas | sdsds | Lucas |
-| 8 | ssdssdsd | Aumento da fonte | João |
-| 9 | sdsdsdsd | Alto contraste e modo escuro | João |
-| 10 | sdsdsdsdsd | Redução de movimento | João |
+| 8 | Texto sem opção de aumento | Botões A−, A e A+ no painel de acessibilidade | João |
+| 9 | Sem alto contraste nem modo escuro | Opções de alto contraste e tema escuro no painel | João |
+| 10 | Animações sem opção de desligar | Opção "Reduzir movimento" no painel | João |
 | 11 | Links inacessíveis | dsdsds | Marcio |
 | 12 | Rolagem horizontal | sdsdsds | Vitor |
 
@@ -150,3 +150,36 @@ Abaixo segue a demonstração de um botão que ao receber foco via teclado não 
 Abaixo segue a simulação do evento novamente, só que agora com a correção no estilo:
 
 [Clique para acessar o vídeo](./prototipo-ou-sistema/assets/resolucao_erro_04.mp4)
+
+### Erro 08 - Texto sem opção de aumento:
+
+#### - Evidência
+A página não oferece nenhum controle para aumentar o texto.
+
+![Demonstração do erro 08](./prototipo-ou-sistema/assets/demonstracao_erro_08.jpg)
+
+#### - Correção
+O painel de acessibilidade ganhou os botões A−, A e A+ (5 níveis, até 200%). Abaixo, o texto em 150%:
+
+![Resolução do erro 08](./prototipo-ou-sistema/assets/resolucao_erro_08.jpg)
+
+### Erro 09 - Sem alto contraste nem modo escuro:
+
+#### - Evidência
+A página só existe no tema claro padrão.
+
+![Demonstração do erro 09](./prototipo-ou-sistema/assets/demonstracao_erro_09.jpg)
+
+#### - Correção
+O painel ganhou as opções de alto contraste e de tema escuro:
+
+![Resolução do erro 09 - alto contraste](./prototipo-ou-sistema/assets/resolucao_erro_09_contraste.jpg)
+
+![Resolução do erro 09 - tema escuro](./prototipo-ou-sistema/assets/resolucao_erro_09_escuro.jpg)
+
+### Erro 10 - Animações sem opção de desligar:
+
+#### - Evidência e correção
+Os botões tinham transição de 0.15s e não havia como desligá-la. Com a opção "Reduzir movimento" ativada, a transição passa a 0s:
+
+![Evidência do erro 10](./prototipo-ou-sistema/assets/evidencia_erro_10.jpg)
