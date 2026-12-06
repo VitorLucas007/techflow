@@ -120,7 +120,7 @@ techflow/
 | 4 | Foco do teclado invisivel | sasasasa | Luís |
 | 5 | Campos sem rotulos | sasasasa | Marcio |
 | 6 | Perda de dados | asasasa | Vitor |
-| 7 | Mensagens de erro genéricas | sdsds | Lucas |
+| 7 | Mensagens de erro genéricas | Variação das mensagens dependendo da ação | Lucas |
 | 8 | Texto sem opção de aumento | Botões A−, A e A+ no painel de acessibilidade | João |
 | 9 | Sem alto contraste nem modo escuro | Opções de alto contraste e tema escuro no painel | João |
 | 10 | Animação do card de curso sem opção de desligar | Opção "Reduzir movimento" no painel | João |
@@ -170,6 +170,20 @@ Abaixo segue a demonstração de um botão que ao receber foco via teclado não 
 Abaixo segue a simulação do evento novamente, só que agora com a correção no estilo:
 
 [Clique para acessar o vídeo](./prototipo-ou-sistema/assets/resolucao_erro_04.mp4)
+
+### Erro 07 - Mensagens de erros repetidas
+
+Na tela principal de login e cadastro aparecem mensagens de erros repetidas e no campo de receber novidades acontece o mesmo
+
+### Pagina de login
+<img width="456" height="561" alt="image" src="https://github.com/user-attachments/assets/8bfcd342-81d9-4f96-82c0-73e18308c071" />
+### Pagina de cadastro
+<img width="423" height="593" alt="image" src="https://github.com/user-attachments/assets/1a088235-159c-460e-9f17-92ac7d834cd6" />
+### Receba novidades
+<img width="985" height="303" alt="image" src="https://github.com/user-attachments/assets/77b7759f-f8a4-4d90-b264-c6ab7dd887fa" />
+
+### Correção
+Os avisos variam conforme a ação: entrar, criar conta ou receber novidades.
 
 ### Erro 08 - Texto sem opção de aumento:
 
