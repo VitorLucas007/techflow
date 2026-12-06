@@ -2,9 +2,9 @@
  * Validação acessível de formulários (login, cadastro e avaliação da aula).
  * Ativada em qualquer <form data-validar>.
  *
- * Requisitos atendidos:
- *  - Cada campo tem erro específico, ligado a ele por aria-describedby e aria-invalid.
- *  - O erro indica o campo, explica o problema e diz como corrigir.
+ * Demonstração de erros de acessibilidade:
+ *  - Os campos usam a mesma mensagem genérica para erros diferentes.
+ *  - Cada mensagem continua ligada ao campo por aria-describedby e aria-invalid.
  *  - Um resumo de erros recebe o foco no envio; cada item leva ao campo.
  *  - O erro não depende só de cor: há o texto "Erro:" e o ícone de borda do Bootstrap.
  *  - Os dados digitados nunca são apagados após um erro (não há recarregamento).
@@ -17,6 +17,7 @@
     'use strict';
 
     var REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var MENSAGEM_ERRO_GENERICA = 'Ocorreu um erro. Tente novamente.';
 
     document.querySelectorAll('form[data-validar]').forEach(iniciar);
 
@@ -74,25 +75,23 @@
 
     // Devolve a mensagem de erro do campo, ou '' se estiver válido.
     function mensagemDe(form, campo) {
-        var nome = rotuloDe(form, campo);
         var vazio = campo.type === 'password' ? campo.value === '' : campo.value.trim() === '';
 
         if (campo.required && vazio) {
-            return 'O campo "' + nome + '" é obrigatório. Preencha-o para continuar.';
+            return MENSAGEM_ERRO_GENERICA;
         }
         if (vazio) {
             return '';
         }
         if (campo.type === 'email' && !REGEX_EMAIL.test(campo.value.trim())) {
-            return 'O e-mail informado não parece válido. Use o formato nome@dominio.com.';
+            return MENSAGEM_ERRO_GENERICA;
         }
         if (campo.minLength > 0 && campo.value.length < campo.minLength) {
-            return 'O campo "' + nome + '" precisa ter pelo menos ' + campo.minLength +
-                ' caracteres. Você digitou ' + campo.value.length + '.';
+            return MENSAGEM_ERRO_GENERICA;
         }
         if (campo.name === 'confirma_senha' && form.elements.senha &&
             campo.value !== form.elements.senha.value) {
-            return 'As senhas não são iguais. Digite a mesma senha nos dois campos.';
+            return MENSAGEM_ERRO_GENERICA;
         }
         return '';
     }
