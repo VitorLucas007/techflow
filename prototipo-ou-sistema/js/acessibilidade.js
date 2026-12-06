@@ -64,6 +64,7 @@
         botao.id = 'a11y-botao';
         botao.setAttribute('aria-expanded', 'false');
         botao.setAttribute('aria-controls', 'a11y-painel');
+        botao.setAttribute('aria-label', 'Opções de acessibilidade');
         botao.innerHTML = '<i class="bi bi-universal-access-circle" aria-hidden="true"></i>';
 
         var painel = document.createElement('section');

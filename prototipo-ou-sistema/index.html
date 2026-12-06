@@ -20,7 +20,7 @@
     <header class="sticky-top">
       <nav class="navbar navbar-expand-lg bg-body border-bottom shadow-sm">
         <div class="container">
-          <h1 class="h5 mb-0">
+          <div class="h5 mb-0">
             <a
               class="navbar-brand fw-bold d-flex align-items-center gap-2"
               href="index.html"
@@ -32,8 +32,7 @@
               />
               <span>TechFlow</span>
             </a>
-          </h1>
-          <h1> TechFlow</h1>
+          </div>
           <button
             class="navbar-toggler"
             type="button"
@@ -79,7 +78,11 @@
     </header>
 
     <main id="conteudo" tabindex="-1" class="flex-grow-1">
-      <section class="landing-hero" role="region">
+      <section
+        class="landing-hero"
+        role="region"
+        aria-labelledby="inicio-titulo"
+      >
         <div class="container py-5">
           <div class="row justify-content-center text-center py-lg-5">
             <div class="col-lg-9">
@@ -88,12 +91,14 @@
               >
                 <i class="bi bi-stars me-1"></i> Conhecimento que move você
               </span>
-              <h6>
+              <h1 class="h6" id="inicio-titulo">
                 Aprenda tecnologia no seu ritmo com a TechFlow
-              </h6>
+              </h1>
               <p class="lead text-body-secondary mb-4">
-                Temos várias coisas para você aprender. Veja as opções e escolha
-                o que fizer mais sentido para seguir em frente.
+                A TechFlow reúne cursos práticos de programação, desenvolvimento
+                web, tecnologia mobile e inteligência artificial. Conheça
+                profissionais da área, explore novos caminhos e transforme
+                curiosidade em projetos reais.
               </p>
               <a
                 class="btn btn-light btn-lg px-5 fw-semibold shadow-sm"
@@ -106,9 +111,15 @@
       </section>
 
       <!-- Diferenciais -->
-      <section class="container py-5" role="region">
+      <section
+        class="container py-5"
+        role="region"
+        aria-labelledby="diferenciais-titulo"
+      >
         <div class="text-center mb-5">
-          <h2 class="fw-bold">Por que estudar conosco?</h2>
+          <h2 class="fw-bold" id="diferenciais-titulo">
+            Por que estudar conosco?
+          </h2>
           <p class="text-body-secondary">
             Tudo o que você precisa para evoluir no seu ritmo.
           </p>
@@ -162,9 +173,15 @@
         </div>
       </section>
 
-      <section class="container pb-5" role="region">
+      <section
+        class="container pb-5"
+        role="region"
+        aria-labelledby="cursos-titulo"
+      >
         <div class="d-flex justify-content-between align-items-end mb-4">
-          <h2 class="fw-bold mb-0">Descubra seu próximo curso</h2>
+          <h2 class="fw-bold mb-0" id="cursos-titulo">
+            Descubra seu próximo curso
+          </h2>
           <a
             class="link-primary link-underline-opacity-0 fw-semibold"
             href="cursos.html"
@@ -180,8 +197,12 @@
         >
       </section>
 
-      <section class="container pb-5" role="region">
-        <h2 class="fw-bold">Receba novidades</h2>
+      <section
+        class="container pb-5"
+        role="region"
+        aria-labelledby="novidades-titulo"
+      >
+        <h2 class="fw-bold" id="novidades-titulo">Receba novidades</h2>
         <p class="text-body-secondary">
           Informe seu e-mail para acompanhar novos cursos.
         </p>

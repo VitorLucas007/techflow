@@ -2,9 +2,9 @@
  * Validação acessível de formulários (login, cadastro e avaliação da aula).
  * Ativada em qualquer <form data-validar>.
  *
- * Demonstração de erros de acessibilidade:
- *  - Os campos usam a mesma mensagem genérica para erros diferentes.
- *  - Cada mensagem continua ligada ao campo por aria-describedby e aria-invalid.
+ * Requisitos atendidos:
+ *  - Cada campo tem erro específico, ligado a ele por aria-describedby e aria-invalid.
+ *  - O erro indica o campo, explica o problema e diz como corrigir.
  *  - Um resumo de erros recebe o foco no envio; cada item leva ao campo.
  *  - O erro não depende só de cor: há o texto "Erro:" e o ícone de borda do Bootstrap.
  *  - Os dados digitados nunca são apagados após um erro (não há recarregamento).
@@ -17,7 +17,20 @@
     'use strict';
 
     var REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    var MENSAGEM_ERRO_GENERICA = 'Ocorreu um erro. Tente novamente.';
+    var MENSAGENS_OBRIGATORIAS = {
+        'login-email': 'Informe o e-mail cadastrado para acessar sua conta.',
+        'login-senha': 'Informe a senha da sua conta para entrar.',
+        'cad-nome': 'Informe seu nome completo para criar sua conta.',
+        'cad-email': 'Informe um endereço de e-mail para cadastrar sua conta.',
+        'cad-senha': 'Crie uma senha para continuar o cadastro.',
+        'cad-confirma-senha': 'Digite novamente sua senha para confirmar o cadastro.',
+        'novidades-email': 'Informe seu e-mail para receber novidades sobre novos cursos.'
+    };
+    var MENSAGENS_EMAIL_INVALIDO = {
+        'login-email': 'Digite um e-mail válido associado à sua conta.',
+        'cad-email': 'Digite um e-mail válido para concluir o cadastro.',
+        'novidades-email': 'Digite um e-mail válido para receber as novidades.'
+    };
 
     document.querySelectorAll('form[data-validar]').forEach(iniciar);
 
@@ -75,23 +88,27 @@
 
     // Devolve a mensagem de erro do campo, ou '' se estiver válido.
     function mensagemDe(form, campo) {
+        var nome = rotuloDe(form, campo);
         var vazio = campo.type === 'password' ? campo.value === '' : campo.value.trim() === '';
 
         if (campo.required && vazio) {
-            return MENSAGEM_ERRO_GENERICA;
+            return MENSAGENS_OBRIGATORIAS[campo.id] ||
+                'O campo "' + nome + '" é obrigatório. Preencha-o para continuar.';
         }
         if (vazio) {
             return '';
         }
         if (campo.type === 'email' && !REGEX_EMAIL.test(campo.value.trim())) {
-            return MENSAGEM_ERRO_GENERICA;
+            return MENSAGENS_EMAIL_INVALIDO[campo.id] ||
+                'Informe um endereço de e-mail válido, como nome@dominio.com.';
         }
         if (campo.minLength > 0 && campo.value.length < campo.minLength) {
-            return MENSAGEM_ERRO_GENERICA;
+            return 'O campo "' + nome + '" precisa ter pelo menos ' + campo.minLength +
+                ' caracteres. Você digitou ' + campo.value.length + '.';
         }
         if (campo.name === 'confirma_senha' && form.elements.senha &&
             campo.value !== form.elements.senha.value) {
-            return MENSAGEM_ERRO_GENERICA;
+            return 'As senhas não coincidem. Digite a mesma senha nos dois campos.';
         }
         return '';
     }
