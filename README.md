@@ -114,8 +114,8 @@ techflow/
 
 | Numero | Problema | Forma que foi resolvido | Integrante |
 | :------ | ------ | ------ | ----- |
-| 1 | Títulos e regiões sem organizações semântica | Títulos duplicados removidos e a ordem do nível foi concertada | Lucas |
-| 2 | Ícones sem nome acessivel | sasasasa | Lucas |
+| 1 | Títulos e regiões sem organizações semântica | Tcorrigida a hierarquia semântica dos títulos da página inicial | Lucas |
+| 2 | Ícones do painel de acessibilidade sem nome | O botão agora tem o nome acessível anunciado por leitores de tela | Lucas |
 | 3 | Imagens sem texto altenativo | sasasasa | Luís |
 | 4 | Foco do teclado invisivel | sasasasa | Luís |
 | 5 | Campos sem rotulos | sasasasa | Marcio |
@@ -126,6 +126,24 @@ techflow/
 | 10 | Animação do card de curso sem opção de desligar | Opção "Reduzir movimento" no painel | João |
 | 11 | Links inacessíveis | dsdsds | Marcio |
 | 12 | Rolagem horizontal | sdsdsds | Vitor |
+
+### Erro 01 - Títulos e regiões sem organizações semântica
+
+O título principal da página aparece como H4. Em seguida, as seções voltam ao nível H2. Essa sequência pode dificultar a navegação de pessoas que usam leitores de tela para percorrer a página pelos títulos.
+
+<img width="1083" height="697" alt="image" src="https://github.com/user-attachments/assets/c9b63266-b079-40f7-99c7-71eef47c0339" />
+
+### Correção 
+
+Foi corrigida a hierarquia semântica dos títulos da página inicial. O título principal agora é H1, seguido pelos títulos das seções em H2 e pelos títulos dos cards em H3
+
+### Erro 03 - Ícones do painel de acessibilidade sem nome
+O nome do menu de acessibilidade não era descrito por leitores de tela
+
+<img width="344" height="247" alt="image" src="https://github.com/user-attachments/assets/fafbd4eb-b552-40e6-b31a-358aed4fe3dc" />
+
+### Correção
+O botão agora tem o nome acessível “Opções de acessibilidade”, anunciado por leitores de tela.
 
 ### Erro 03 - Imagem sem texto alternativo:
 
