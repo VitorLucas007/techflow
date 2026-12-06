@@ -133,7 +133,7 @@ O título principal da página aparece como H4. Em seguida, as seções voltam a
 
 <img width="1083" height="697" alt="image" src="https://github.com/user-attachments/assets/c9b63266-b079-40f7-99c7-71eef47c0339" />
 
-### Correção 
+#### Correção 
 
 Foi corrigida a hierarquia semântica dos títulos da página inicial. O título principal agora é H1, seguido pelos títulos das seções em H2 e pelos títulos dos cards em H3
 
@@ -142,7 +142,7 @@ O nome do menu de acessibilidade não era descrito por leitores de tela
 
 <img width="344" height="247" alt="image" src="https://github.com/user-attachments/assets/fafbd4eb-b552-40e6-b31a-358aed4fe3dc" />
 
-### Correção
+#### Correção
 O botão agora tem o nome acessível “Opções de acessibilidade”, anunciado por leitores de tela.
 
 ### Erro 03 - Imagem sem texto alternativo:
@@ -177,12 +177,14 @@ Na tela principal de login e cadastro aparecem mensagens de erros repetidas e no
 
 ### Pagina de login
 <img width="456" height="561" alt="image" src="https://github.com/user-attachments/assets/8bfcd342-81d9-4f96-82c0-73e18308c071" />
+
 ### Pagina de cadastro
 <img width="423" height="593" alt="image" src="https://github.com/user-attachments/assets/1a088235-159c-460e-9f17-92ac7d834cd6" />
+
 ### Receba novidades
 <img width="985" height="303" alt="image" src="https://github.com/user-attachments/assets/77b7759f-f8a4-4d90-b264-c6ab7dd887fa" />
 
-### Correção
+#### Correção
 Os avisos variam conforme a ação: entrar, criar conta ou receber novidades.
 
 ### Erro 08 - Texto sem opção de aumento:
