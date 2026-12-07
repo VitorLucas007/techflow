@@ -53,6 +53,13 @@
                 evento.preventDefault();
                 form.reset();
                 mostrarSucesso(form, sucesso);
+                return;
+            }
+
+            var destino = form.getAttribute('data-destino');
+            if (destino) {
+                evento.preventDefault();
+                window.location.href = destino;
             }
         });
 

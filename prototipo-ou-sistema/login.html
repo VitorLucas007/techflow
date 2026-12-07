@@ -12,21 +12,22 @@
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
     <header class="sticky-top">
-        <nav class="navbar navbar-expand-lg bg-body border-bottom shadow-sm">
+        <nav class="navbar navbar-expand-lg bg-body border-bottom shadow-sm" aria-label="Navegação principal">
             <div class="container">
-                <h1 class="h5 mb-0">
+                <div class="h5 mb-0">
                     <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
                         <img class="brand-logo" src="assets/Gemini_Generated_Image_jlvelwjlvelwjlve-removebg-preview.png" alt="">
                         <span>TechFlow</span>
                     </a>
-                </h1>
+                </div>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav ms-auto gap-lg-2">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                         <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
                         <li class="nav-item"><a class="nav-link" href="cursos.html">Cursos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="cadastro.html">Criar conta</a></li>
                     </ul>
                 </div>
             </div>
@@ -36,7 +37,7 @@
     <main id="conteudo" tabindex="-1" class="flex-grow-1 py-5">
         <div class="container">
             <div class="text-center mb-4">
-                <h2 class="fw-bold">Boas-vindas de volta</h2>
+                <h1 class="h2 fw-bold">Boas-vindas de volta</h1>
                 <p class="text-body-secondary mb-0">Entre na sua conta TechFlow para continuar aprendendo.</p>
             </div>
 
@@ -44,26 +45,26 @@
                 <section class="col-md-7 col-lg-5">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body p-4 p-lg-5">
-                            <h3 class="h4 fw-bold mb-1">Entrar na sua conta</h3>
+                            <h2 class="h4 fw-bold mb-1">Entrar na sua conta</h2>
                             <p class="text-body-secondary mb-4">Acesse seus cursos e acompanhe sua jornada.</p>
-                            <form action="cursos.html" method="get" data-validar>
+                            <form action="cursos.html" method="post" data-validar data-destino="cursos.html">
                                 <div class="mb-3">
                                     <label for="login-email" class="form-label fw-medium">E-mail</label>
                                     <div class="input-group">
-                                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                                        <input type="email" class="form-control" id="login-email" name="email" required placeholder="seu@email.com">
+                                        <span class="input-group-text"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+                                        <input type="email" class="form-control" id="login-email" name="email" autocomplete="email" required placeholder="seu@email.com">
                                     </div>
                                 </div>
                                 <div class="mb-4">
                                     <label for="login-senha" class="form-label fw-medium">Senha</label>
                                     <div class="input-group">
-                                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                                        <input type="password" class="form-control" id="login-senha" name="senha" required placeholder="Sua senha">
+                                        <span class="input-group-text"><i class="bi bi-lock" aria-hidden="true"></i></span>
+                                        <input type="password" class="form-control" id="login-senha" name="senha" autocomplete="current-password" required placeholder="Sua senha">
                                     </div>
                                 </div>
                                 <button type="submit" class="btn btn-primary w-100 py-2 shadow-sm">Entrar</button>
                             </form>
-                            <p class="text-center text-body-secondary mt-4 mb-0">Ainda não tem uma conta? <a href="cadastro.html" class="fw-semibold">Cadastre-se</a></p>
+                            <p class="text-center text-body-secondary mt-4 mb-0">Ainda não tem uma conta? <a href="cadastro.html" class="fw-semibold">Cadastre-se gratuitamente</a></p>
                         </div>
                     </div>
                 </section>
@@ -71,13 +72,25 @@
         </div>
     </main>
 
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
     <footer class="bg-body border-top py-4 mt-auto">
         <div class="container text-center">
-            <a class="small link-secondary link-underline-opacity-0" href="index.html"><i class="bi bi-arrow-left me-1"></i>Voltar para a página inicial</a>
+            <p class="small text-body-secondary mb-2">TechFlow - Plataforma de cursos de tecnologia &copy; 2026</p>
+            <a class="small link-secondary" href="index.html"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Voltar para a página inicial</a>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/formulario.js"></script>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        if (window.VLibras) { new window.VLibras.Widget("https://vlibras.gov.br/app"); }
+    </script>
 </body>
 </html>

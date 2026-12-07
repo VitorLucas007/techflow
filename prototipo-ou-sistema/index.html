@@ -18,7 +18,7 @@
   <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
     <header class="sticky-top">
-      <nav class="navbar navbar-expand-lg bg-body border-bottom shadow-sm">
+      <nav class="navbar navbar-expand-lg bg-body border-bottom shadow-sm" aria-label="Navegação principal">
         <div class="container">
           <div class="h5 mb-0">
             <a
@@ -89,9 +89,9 @@
               <span
                 class="badge rounded-pill bg-white text-primary mb-3 px-3 py-2"
               >
-                <i class="bi bi-stars me-1"></i> Conhecimento que move você
+                <i class="bi bi-stars me-1" aria-hidden="true"></i> Conhecimento que move você
               </span>
-              <h1 class="h6" id="inicio-titulo">
+              <h1 class="display-5 fw-bold mb-3" id="inicio-titulo">
                 Aprenda tecnologia no seu ritmo com a TechFlow
               </h1>
               <p class="lead text-body-secondary mb-4">
@@ -103,7 +103,7 @@
               <a
                 class="btn btn-light btn-lg px-5 fw-semibold shadow-sm"
                 href="cursos.html"
-                >Vamos começar <i class="bi bi-arrow-right ms-2"></i
+                >Vamos começar <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i
               ></a>
             </div>
           </div>
@@ -130,7 +130,7 @@
               <div class="card-body p-4">
                 <span
                   class="d-inline-flex rounded-3 bg-primary-subtle text-primary fs-4 p-3 mb-3"
-                  ><i class="bi bi-collection-play"></i
+                  ><i class="bi bi-collection-play" aria-hidden="true"></i
                 ></span>
                 <h3 class="h5 fw-semibold">Conteúdo Direto ao Ponto</h3>
                 <p class="text-body-secondary mb-0">
@@ -145,7 +145,7 @@
               <div class="card-body p-4">
                 <span
                   class="d-inline-flex rounded-3 bg-success-subtle text-success fs-4 p-3 mb-3"
-                  ><i class="bi bi-award"></i
+                  ><i class="bi bi-award" aria-hidden="true"></i
                 ></span>
                 <h3 class="h5 fw-semibold">Cursos para diferentes objetivos</h3>
                 <p class="text-body-secondary mb-0">
@@ -160,7 +160,7 @@
               <div class="card-body p-4">
                 <span
                   class="d-inline-flex rounded-3 bg-warning-subtle text-warning-emphasis fs-4 p-3 mb-3"
-                  ><i class="bi bi-people"></i
+                  ><i class="bi bi-people" aria-hidden="true"></i
                 ></span>
                 <h3 class="h5 fw-semibold">Instrutores da área</h3>
                 <p class="text-body-secondary mb-0">
@@ -183,9 +183,9 @@
             Descubra seu próximo curso
           </h2>
           <a
-            class="link-primary link-underline-opacity-0 fw-semibold"
+            class="link-primary fw-semibold"
             href="cursos.html"
-            >Ver todos <i class="bi bi-chevron-right small"></i
+            >Ver todos os cursos <i class="bi bi-chevron-right small" aria-hidden="true"></i
           ></a>
         </div>
         <p class="text-body-secondary mb-4">
@@ -214,6 +214,8 @@
               class="form-control"
               id="novidades-email"
               name="email"
+              autocomplete="email"
+              placeholder="seu@email.com"
               required
             />
           </div>
@@ -241,10 +243,9 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/formulario.js"></script>
-
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <script>
-      new window.VLibras.Widget("https://vlibras.gov.br/app");
+      if (window.VLibras) { new window.VLibras.Widget("https://vlibras.gov.br/app"); }
     </script>
   </body>
 </html>

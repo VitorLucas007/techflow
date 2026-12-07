@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="Avatar com iniciais CE">
+  <rect width="150" height="150" rx="75" fill="#dff5f7" />
+  <circle cx="75" cy="75" r="71" fill="none" stroke="#066178" stroke-width="4" />
+  <text x="75" y="89" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="48" font-weight="700" fill="#066178">CE</text>
+</svg>

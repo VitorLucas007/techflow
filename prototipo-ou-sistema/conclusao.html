@@ -12,19 +12,19 @@
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
     <header class="sticky-top">
-        <nav class="navbar navbar-expand-lg bg-body border-bottom shadow-sm">
+        <nav class="navbar navbar-expand-lg bg-body border-bottom shadow-sm" aria-label="Navegação principal">
             <div class="container">
-                <h1 class="h5 mb-0">
+                <div class="h5 mb-0">
                     <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
                         <img class="brand-logo" src="assets/Gemini_Generated_Image_jlvelwjlvelwjlve-removebg-preview.png" alt="">
                         <span>TechFlow</span>
                     </a>
-                </h1>
+                </div>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav ms-auto gap-lg-2">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                         <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
                         <li class="nav-item"><a class="nav-link" href="cursos.html">Cursos</a></li>
                         <li class="nav-item"><a class="nav-link" href="perfil.html">Meu Perfil</a></li>
@@ -40,30 +40,30 @@
                 <div class="col-md-10 col-lg-7">
                     <div class="text-center mb-4">
                         <span class="d-inline-flex rounded-circle bg-success-subtle text-success display-4 p-4 mb-3">
-                            <i class="bi bi-trophy"></i>
+                            <i class="bi bi-trophy" aria-hidden="true"></i>
                         </span>
-                        <h2 class="fw-bold">Parabéns! Você concluiu o curso!</h2>
-                        <p class="lead text-body-secondary">Você finalizou todas as aulas da trilha <strong class="text-body">Curso de HTML5 - Fundamentos da Web</strong>.</p>
+                        <h1 class="h2 fw-bold">Parabéns! Você concluiu o curso!</h1>
+                        <p class="lead text-body-secondary">Você finalizou todas as aulas da trilha <strong class="text-body" id="conclusao-curso">Desenvolvimento Web PHP &amp; MySQL Avançado</strong>.</p>
                     </div>
 
                     <article class="card border-0 border-top border-success border-4 shadow mb-4">
                         <div class="card-body p-4">
-                            <h3 class="h6 fw-bold text-uppercase text-body-secondary mb-3">Resumo da Conquista</h3>
+                            <h2 class="h6 fw-bold text-uppercase text-body-secondary mb-3">Resumo da Conquista</h2>
                             <ul class="list-group list-group-flush">
                                 <li class="list-group-item d-flex justify-content-between px-0">
-                                    <span class="text-body-secondary"><i class="bi bi-person me-2"></i>Aluno</span>
-                                    <strong>Nome do Estudante</strong>
+                                    <span class="text-body-secondary"><i class="bi bi-person me-2" aria-hidden="true"></i>Aluno</span>
+                                    <strong>Carlos Eduardo</strong>
                                 </li>
                                 <li class="list-group-item d-flex justify-content-between gap-3 px-0">
-                                    <span class="text-body-secondary text-nowrap"><i class="bi bi-journal-code me-2"></i>Curso</span>
-                                    <strong class="text-end">Curso de HTML5 - Fundamentos da Web</strong>
+                                    <span class="text-body-secondary text-nowrap"><i class="bi bi-journal-code me-2" aria-hidden="true"></i>Curso</span>
+                                    <strong class="text-end" id="conclusao-curso-nome">Desenvolvimento Web PHP &amp; MySQL Avançado</strong>
                                 </li>
                                 <li class="list-group-item d-flex justify-content-between px-0">
-                                    <span class="text-body-secondary"><i class="bi bi-clock me-2"></i>Carga Horária</span>
-                                    <strong>40 horas</strong>
+                                    <span class="text-body-secondary"><i class="bi bi-clock me-2" aria-hidden="true"></i>Carga Horária</span>
+                                    <strong id="conclusao-carga">60 horas</strong>
                                 </li>
                                 <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                    <span class="text-body-secondary"><i class="bi bi-check2-circle me-2"></i>Status</span>
+                                    <span class="text-body-secondary"><i class="bi bi-check2-circle me-2" aria-hidden="true"></i>Status</span>
                                     <span class="badge rounded-pill text-bg-success px-3">Concluído</span>
                                 </li>
                             </ul>
@@ -71,7 +71,7 @@
                     </article>
 
                     <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
-                        <a class="btn btn-primary px-4" href="perfil.html"><i class="bi bi-person-badge me-1"></i> Ver curso no Meu Perfil</a>
+                        <a class="btn btn-primary px-4" href="perfil.html"><i class="bi bi-person-badge me-1" aria-hidden="true"></i> Ver curso no Meu Perfil</a>
                         <a class="btn btn-outline-secondary px-4" href="cursos.html">Explorar novos cursos</a>
                     </div>
                 </div>
@@ -79,12 +79,40 @@
         </div>
     </main>
 
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
     <footer class="bg-body border-top py-4 mt-auto">
         <div class="container">
-            <p class="small text-body-secondary text-center mb-0">Projeto Acadêmico - Plataforma de Cursos Online &copy; 2026</p>
+            <p class="small text-body-secondary text-center mb-0">TechFlow - Plataforma de cursos de tecnologia &copy; 2026</p>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            var mapa = {
+                'php-mysql': { nome: 'Desenvolvimento Web PHP & MySQL Avançado', carga: '60 horas' },
+                'flutter-firebase': { nome: 'Desenvolvimento Mobile com Flutter & Firebase', carga: '48 horas' },
+                'automacao-ia': { nome: 'Automação de Processos com IA', carga: '32 horas' },
+                'prompts-chatgpt': { nome: 'Engenharia de Prompts com ChatGPT', carga: '20 horas' },
+                'django-fullstack': { nome: 'Desenvolvimento Web Full Stack com Django', carga: '56 horas' }
+            };
+            var c = new URLSearchParams(window.location.search).get('curso');
+            if (c && mapa[c]) {
+                document.getElementById('conclusao-curso').textContent = mapa[c].nome;
+                document.getElementById('conclusao-curso-nome').textContent = mapa[c].nome;
+                document.getElementById('conclusao-carga').textContent = mapa[c].carga;
+            }
+        })();
+    </script>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        if (window.VLibras) { new window.VLibras.Widget("https://vlibras.gov.br/app"); }
+    </script>
 </body>
 </html>

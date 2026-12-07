@@ -32,7 +32,7 @@
     lista.insertAdjacentElement('beforebegin', status);
 
     var vazio = document.createElement('div');
-    vazio.className = 'alert alert-secondary d-flex flex-wrap align-items-center gap-3';
+    vazio.className = 'alert alert-secondary align-items-center gap-3';
     vazio.hidden = true;
     var textoVazio = document.createElement('span');
     var limpar = document.createElement('button');
@@ -94,7 +94,30 @@
                 ' para "' + digitado + '".';
         }
         vazio.hidden = total !== 0;
+        vazio.classList.toggle('d-flex', total === 0);
+        vazio.classList.toggle('flex-wrap', total === 0);
+        vazio.classList.toggle('d-none', total !== 0);
     }
+
+    document.addEventListener('keydown', function (evento) {
+        if (evento.key === 'Escape') {
+            document.querySelectorAll('.curso-card:hover, .curso-card:focus-within').forEach(function (card) {
+                card.classList.add('curso-extra-oculto');
+            });
+        }
+    });
+    document.querySelectorAll('.curso-card').forEach(function (card) {
+        card.addEventListener('mouseleave', function () {
+            card.classList.remove('curso-extra-oculto');
+        });
+        card.addEventListener('focusout', function () {
+            setTimeout(function () {
+                if (!card.contains(document.activeElement)) {
+                    card.classList.remove('curso-extra-oculto');
+                }
+            }, 0);
+        });
+    });
 
     function normalizar(texto) {
         return texto

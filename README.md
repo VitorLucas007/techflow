@@ -1,7 +1,7 @@
 # TechFlow — Plataforma de Cursos Acessível (MVP)
 
 Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**  
-**Curso:** Tecnologia em Sistemas para Internet (TSI)  
+**Curso:** Tecnologia em Sistemas para Internet (TSI) — Universidade Estadual do Piauí (UESPI)  
 **Professor:** José Bringel Filho  
 **Repositório:** [github.com/VitorLucas007/techflow](https://github.com/VitorLucas007/techflow)  
 **Modalidade:** Implementação Funcional (MVP em HTML5, CSS3 e JavaScript)
@@ -12,17 +12,17 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 
 ### Serviço ou sistema escolhido: TechFlow — MVP de uma plataforma web de cursos livres e capacitação profissional.
 
-- Problema investigado: Plataformas educacionais frequentemente apresentam barreiras que impedem usuários com diferentes necessidades e dispositivos de pesquisar cursos e concluir matrículas de forma autônoma. Entre os problemas recorrentes estão menus e filtros dependentes de mouse, falta de hierarquia semântica, baixo contraste, vídeos sem alternativas textuais e formulários que apagam os dados ou exibem erros genéricos quando há falha no preenchimento.
+- **Problema investigado:** Plataformas educacionais frequentemente apresentam barreiras que impedem usuários com diferentes necessidades e dispositivos de pesquisar cursos e concluir matrículas ou aulas de forma autônoma. Entre os problemas recorrentes estão menus e filtros dependentes de mouse, falta de hierarquia semântica, baixo contraste, links genéricos sem contexto, campos sem rótulos visíveis, vídeos sem alternativas textuais e formulários que apagam os dados ou exibem erros genéricos quando há falha no preenchimento.
 
-- Tarefa principal demonstrável: Acessar a plataforma pela página inicial (`index.html`), realizar cadastro ou login (`cadastro.html` / `login.html`), localizar um curso no catálogo (`cursos.html`), acompanhar uma aula com seus módulos e recursos acessíveis (`aula.html`) e chegar à confirmação de conclusão (`conclusao.html`). As páginas ficam em `prototipo-ou-sistema/`.
+- **Tarefa principal demonstrável:** Acessar a plataforma pela página inicial (`index.html`), realizar cadastro ou login (`cadastro.html` / `login.html`), localizar um curso no catálogo (`cursos.html`), acompanhar uma aula com playlist funcional, transcrição textual e ementa em acordeão (`aula.html`) e chegar à confirmação de conclusão (`conclusao.html`) ou histórico no perfil (`perfil.html`). As páginas ficam em `prototipo-ou-sistema/`.
 
-- Usuários envolvidos: Estudantes, profissionais em transição de carreira e trabalhadores em busca de atualização, com diferentes níveis de familiaridade digital, formas de acesso (teclado, leitor de tela, ampliação, mouse, toque) e condições visuais, motoras ou cognitivas.
+- **Usuários envolvidos:** Estudantes, profissionais em transição de carreira e trabalhadores em busca de atualização, com diferentes níveis de familiaridade digital, formas de acesso (teclado, leitor de tela, ampliação, mouse, toque) e condições visuais, motoras ou cognitivas.
 
-- Dispositivos e contextos de uso: Acesso via computador/notebook (uso de teclado, leitor de tela ou navegador com zoom ampliado) e via smartphone em ambientes variados, como transporte público com iluminação intensa ou em casa à noite.
+- **Dispositivos e contextos de uso:** Acesso via computador/notebook (uso de teclado, leitor de tela ou navegador com zoom ampliado em 200%–300%) e via smartphone em ambientes variados, como transporte público com iluminação intensa ou em casa à noite.
 
-- Limitações existentes (escopo do MVP): O sistema simula o fluxo completo no front-end (HTML, CSS e JavaScript), sem integração com banco de dados real ou gateway de pagamento; os cursos e a confirmação de matrícula utilizam dados fictícios para demonstração e validação de acessibilidade.
+- **Limitações existentes (escopo do MVP):** O sistema simula o fluxo completo no front-end (HTML, CSS e JavaScript), sem integração com banco de dados real ou gateway de pagamento; os cursos, comentários e emissão de comprovante utilizam dados fictícios para demonstração e validação de acessibilidade.
 
-- Justificativa da escolha: A educação digital é um serviço essencial de inclusão social e profissional. O fluxo escolhido reúne desafios reais e variados de acessibilidade web — navegação estruturada, filtros dinâmicos, multimídia, acordeão e validação de formulários — permitindo aplicar e testar requisitos concretos dentro do prazo da disciplina.
+- **Justificativa da escolha:** A educação digital é um serviço essencial de inclusão social e profissional. O fluxo escolhido reúne desafios reais e variados de acessibilidade web — navegação estruturada, filtros dinâmicos, multimídia com transcrição, acordeão e validação de formulários — permitindo aplicar e testar requisitos concretos dentro do prazo da disciplina.
 
 ---
 
@@ -31,51 +31,53 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 | Persona 1 | Mariana Souza (34 anos) — Baixa visão |
 | ------ | ------- |
 | Perfil e contexto | Analista administrativa em uma empresa de logística, estuda à noite em casa para migrar para a área de Análise de Dados. |
-| Objetivos | Encontrar um curso introdutório de dados com carga horária compatível com sua rotina, ler os tópicos da ementa com conforto visual e concluir a matrícula de forma independente. |
-| Tarefas no sistema | Filtrar cursos por categoria, consultar a página de detalhes (incluindo vídeo introdutório e módulos da ementa) e preencher o formulário de inscrição. |
+| Objetivos | Encontrar um curso introdutório de dados/tecnologia com carga horária compatível com sua rotina, ler os tópicos da ementa com conforto visual e concluir a matrícula de forma independente. |
+| Tarefas no sistema | Filtrar cursos por categoria/termo, consultar a página de aula (incluindo transcrição textual e módulos da ementa) e preencher o formulário de inscrição. |
 | Habilidades e preferências | Boa fluência digital. Prefere interfaces limpas, com alto contraste, tipografia legível, informações que não dependam apenas de cor e páginas que se reorganizem bem quando ampliadas, evitando fadiga visual. |
 | Formas de acesso | Por ter baixa visão, acessa o computador com zoom do navegador entre 200% e 300% e utiliza o smartphone com fonte do sistema no tamanho máximo e alto contraste ativado. Quando está com cansaço visual, recorre à leitura em voz alta do sistema/leitor de tela para textos longos. |
 
 | Persona 2 | Roberto Lima (58 anos) — Tremores nas mãos |
 | ------ | ------ |
 | Perfil e contexto | Técnico em manutenção industrial em fase de transição para consultoria autônoma. Costuma pesquisar cursos no computador de casa à noite ou pelo celular em momentos de pausa. |
-| Objetivos | Localizar um curso prático de planilhas e gestão, verificar os pré-requisitos e finalizar a inscrição sem cometer erros acidentais ou perder o que já digitou. |
-| Tarefas no sistema | Pesquisar no catálogo, abrir os módulos da ementa para avaliar o conteúdo e preencher os dados cadastrais na tela de matrícula. |
+| Objetivos | Localizar um curso prático, verificar os pré-requisitos e finalizar o acesso sem cometer erros acidentais ou perder o que já digitou. |
+| Tarefas no sistema | Pesquisar no catálogo, abrir os módulos da ementa para avaliar o conteúdo e preencher os dados cadastrais na tela de matrícula/login. |
 | Habilidades e preferências | Familiaridade intermediária com a web. Prefere linguagem direta, formulários curtos que preservem os dados preenchidos, botões amplos e espaçados e zero pressão de tempo (sem contadores regressivos). |
 | Formas de acesso | Apresenta tremores nas mãos que dificultam movimentos de precisão fina com o mouse e toques em ícones pequenos no celular. No computador, navega prioritariamente pelo teclado (Tab, Shift+Tab, Enter, Espaço e setas), dependendo de um indicador de foco altamente visível e de uma ordem lógica de tabulação. |
+
 ---
 
 ## 3. Integrantes e Divisão de Responsabilidades
 
 | Integrante | Frente Principal | Entregas |
 | :--- | :--- | :--- |
-| **Lucas** | Criação das personas, criação do esqueleto das paginas |  Entrega das personas e esqueleto HTML das paginas |
-| **João** | JavaScript e componentes dinâmicos (arquivos em `prototipo-ou-sistema/js/`) | `formulario.js`: validação acessível de login, cadastro e avaliação da aula (erro por campo, resumo com foco, `aria-invalid`/`aria-describedby`, dados preservados). `filtro-cursos.js`: filtro de cursos sem acento/maiúscula, com resultado anunciado em região `aria-live` e botão "Limpar busca". `acessibilidade.js` + `styles.css`: painel de acessibilidade (tamanho do texto, alto contraste, tema escuro, botões maiores, menos movimento), link "Pular para o conteúdo", foco visível e alvos de 44px. Também: reorganização das pastas conforme a seção 11 da proposta |
-| **Vitor** | Estilização funcional dos componentes | Formulação e definição dos estilos das páginas, garantindo os parâmetros de acessibilidade. |
-| **Luis** | Análise inicial dos componentes inconsistentes | Varredura em todos os templates do sistema, procurando por inconsistências e possíveis melhorias  |
-| **Márcio** | Testagem integral | Testagem integral de todos os fluxos e telas da aplicação, tendo em vista o contexto de uso das personas |
+| **Vitor Lucas** (`Lucas`) | Criação das personas e esqueleto das páginas | Entrega das personas e estrutura HTML inicial das páginas; documentação inicial de erros semânticos e mensagens de erro |
+| **João Victor** (`João`) | JavaScript e componentes dinâmicos (`prototipo-ou-sistema/js/`) | `formulario.js`: validação acessível de login, cadastro e avaliação da aula (erro por campo, resumo com foco, `aria-invalid`/`aria-describedby`, dados preservados). `filtro-cursos.js`: filtro de cursos sem acento/maiúscula, com resultado anunciado em `aria-live` e botão "Limpar busca". `acessibilidade.js` + `styles.css`: painel de acessibilidade, link "Pular para o conteúdo", foco visível e alvos de 44px; reorganização de pastas |
+| **Vitor Emanuel** (`Vitor`) | Estilização funcional e responsividade | Formulação e definição dos estilos das páginas, garantia de responsividade sem rolagem horizontal e preservação de dados |
+| **Luis Felipe** (`Luis`) | Auditoria e análise inicial dos componentes | Varredura nos templates do sistema procurando inconsistências (textos alternativos, foco de teclado) e registro de evidências iniciais |
+| **Márcio Robert** (`Márcio`) | Testagem integral, rótulos, links acessíveis e documentação final | Testagem integral das 7 telas (automática com `axe-core` nos 3 temas e manual por teclado/zoom), resolução e evidenciação dos Erros 5 e 11, correções gerais de conformidade no protótipo, matriz de 15 problemas, requisitos, fluxo, relatório técnico coletivo, apresentação e documentação individual |
 
 ---
 
 ## 4. Metodologia SCRUM
 
-| Sprint | Oque foi feito | Data |
+| Sprint | O que foi feito | Data |
 | :---- | :------ | :----- |
-| Sprint 1 | Primeira reunião presencial para definir qual o sistema a ser feito | 23/11/2026 |
-| Sprint 2 | Segunda Reunião online analise e reconhecimento dos erros de acessibilidade, organização e distribuição das tarefas | 27/11/2026 |
-| Sprint 3 | Validação das implementações feitas por cada membro do grupo | 30/11/2026 |
-| Sprint 4 | testes finais no projeto e revisão do documento final | 02/12/2026 |
+| Sprint 1 | Primeira reunião presencial para definir qual o sistema a ser feito e divisão de frentes | 23/11/2026 |
+| Sprint 2 | Segunda reunião online: análise e reconhecimento dos erros de acessibilidade, organização e distribuição das tarefas | 27/11/2026 |
+| Sprint 3 | Validação das implementações feitas por cada membro do grupo e auditoria intermediária | 30/11/2026 |
+| Sprint 4 | Testes finais (teclado, zoom, contraste, `axe-core`), correções de conformidade e fechamento dos entregáveis | 02/12/2026 – 06/12/2026 |
 
 ---
 
 ## 5. Estrutura de Pastas
 
-Segue a seção 11 da proposta. O sistema fica em `prototipo-ou-sistema/` (HTML na raiz, `css/`, `js/` e `assets/`). As demais pastas recebem os entregáveis do grupo: `personas/`, `jornada-e-fluxo/`, `requisitos/`, `diagnostico/`, `evidencias/` (teclado, zoom, contraste, ferramenta, outras), `diario-individual/` e `ficha-individual/`. A proposta original fica em `docs/`. As pastas vazias têm um `.gitkeep` apenas para o Git versioná-las.
-
+Segue a seção 11 da proposta. O sistema fica em `prototipo-ou-sistema/` (HTML na raiz, `css/`, `js/` e `assets/`). Os demais entregáveis ficam organizados nas pastas oficiais abaixo:
 
 ```text
 techflow/
 ├── README.md
+├── relatorio-grupo.pdf
+├── apresentacao.pdf
 ├── docs/
 │   └── Proposta_trabalho_final.pdf
 ├── prototipo-ou-sistema/
@@ -90,14 +92,20 @@ techflow/
 │   │   └── styles.css
 │   ├── js/
 │   │   ├── acessibilidade.js
+│   │   ├── aula.js
 │   │   ├── formulario.js
 │   │   └── filtro-cursos.js
 │   └── assets/
-│       └── (banners dos cursos, logo e imagens/vídeos de evidência dos erros)
+│       └── (banners dos cursos, logo, avatar local e imagens/vídeos de evidência)
 ├── personas/
+│   └── personas.pdf
 ├── jornada-e-fluxo/
+│   ├── fluxo.png
+│   └── fluxo.pdf
 ├── requisitos/
+│   └── requisitos.pdf
 ├── diagnostico/
+│   └── matriz-de-problemas.pdf
 ├── evidencias/
 │   ├── teclado/
 │   ├── zoom/
@@ -105,122 +113,166 @@ techflow/
 │   ├── ferramenta/
 │   └── outras/
 ├── diario-individual/
+│   └── diario_individual_marcio_robert.pdf
 └── ficha-individual/
+    ├── Relatório_Individual_Vitor_Lucas.pdf
     ├── relatorio_individual_joao_victor.pdf
-    └── relatorio_individual_luis_felipe.pdf
+    ├── relatorio_individual_luis_felipe.pdf
+    └── relatorio_individual_marcio_robert.pdf
 ```
 
-## Erros
+---
 
-| Numero | Problema | Forma que foi resolvido | Integrante |
+## 6. Declaração de Uso de Inteligência Artificial (Seção 13 da Proposta)
+
+Em conformidade com as regras de integridade acadêmica da disciplina, o grupo declara que ferramentas de Inteligência Artificial (Google Gemini / Antigravity) foram utilizadas exclusivamente como apoio pontual para:
+1. **Criação da identidade visual (logotipo)** do projeto TechFlow (`assets/Gemini_Generated_Image_jlvelwjlvelwjlve-removebg-preview.png`).
+2. **Auxílio na estruturação e redação da documentação** e na **geração de ideias para identificar e apontar erros de acessibilidade** durante a etapa de diagnóstico e revisão.
+
+Todas as decisões técnicas, execução dos testes no navegador, verificação de resultados e validação final foram conduzidas e conferidas pelos integrantes do grupo.
+
+---
+
+## Erros Diagnosticados e Resolvidos
+
+| Número | Problema | Forma que foi resolvido | Integrante |
 | :------ | ------ | ------ | ----- |
-| 1 | Títulos e regiões sem organizações semântica | Tcorrigida a hierarquia semântica dos títulos da página inicial | Lucas |
-| 2 | Ícones do painel de acessibilidade sem nome | O botão agora tem o nome acessível anunciado por leitores de tela | Lucas |
-| 3 | Imagens sem texto altenativo | sasasasa | Luís |
-| 4 | Foco do teclado invisivel | sasasasa | Luís |
-| 5 | Campos sem rotulos | sasasasa | Marcio |
-| 6 | Perda de dados | asasasa | Vitor |
-| 7 | Mensagens de erro genéricas | Variação das mensagens dependendo da ação | Lucas |
-| 8 | Texto sem opção de aumento | Botões A−, A e A+ no painel de acessibilidade | João |
-| 9 | Sem alto contraste nem modo escuro | Opções de alto contraste e tema escuro no painel | João |
-| 10 | Animação do card de curso sem opção de desligar | Opção "Reduzir movimento" no painel | João |
-| 11 | Links inacessíveis | dsdsds | Marcio |
-| 12 | Rolagem horizontal | sdsdsds | Vitor |
+| 1 | Títulos e regiões sem organização semântica | Removido título duplicado de teste (`<h1> Teste ddddddd</h1>`), padronizado `<h1>` único por página e corrigida a hierarquia (`h1` → `h2` → `h3`) | Lucas / Márcio |
+| 2 | Ícones sem nome acessível e ruído em leitor de tela | Botão do painel com `aria-label="Opções de acessibilidade"` e ícones decorativos ocultados com `aria-hidden="true"`; estrelas de avaliação com `role="img"` | Lucas / João / Márcio |
+| 3 | Imagens sem texto alternativo | Adicionado `alt` descritivo em todos os banners de cursos e avatar de perfil (`avatar-perfil.svg`), mantendo logo decorativo com `alt=""` | Luís |
+| 4 | Foco do teclado invisível | Configurado anel de foco visível de 3px via `:focus-visible` e link "Pular para o conteúdo principal" | Luís / João |
+| 5 | Campos sem rótulos visíveis e sem `autocomplete` | Restaurados `<label for="...">` visíveis no login e na busca de cursos (removendo `visually-hidden`) e adicionados atributos `autocomplete` | Márcio |
+| 6 | Perda de dados após erro de envio | Validação em `formulario.js` sem recarregamento de página, preservando todos os campos digitados e trocando envio de senha para `POST` simulado | Vitor / João |
+| 7 | Mensagens de erro genéricas | Validação específica por campo com `aria-invalid`, `aria-describedby`, prefixo `"Erro:"` e resumo clicável com foco | Lucas / João |
+| 8 | Texto sem opção de aumento | Botões A−, A e A+ no painel de acessibilidade (5 níveis, até 200%) | João |
+| 9 | Sem alto contraste nem modo escuro | Opções de alto contraste e tema escuro no painel, com ajustes finais de contraste AA em botões secundários, links e badges em todos os temas | João / Márcio |
+| 10 | Animação do card de curso sem opção de desligar | Opção "Reduzir movimento" no painel, suporte a `prefers-reduced-motion` e fechamento por tecla `Esc` | João / Márcio |
+| 11 | Links inacessíveis (genéricos, mortos ou sem sublinhado) | `aria-label` único nos botões `"Acessar Curso"` e `"Ver comprovante"`, playlist da aula funcional via `aula.js` com `aria-current` e `role="status"`, e sublinhado mantido em links de texto | Márcio |
+| 12 | Rolagem horizontal e quebra em zoom 200%–300% | Restringido `scale` dos cards ao desktop sem ampliação de fonte; layout responsivo verificado em 1280px, 640px (200%), 426px (300%) e 375px sem overflow | Vitor / Márcio |
+| 13 | Caixa de erro "Limpar busca" sempre visível | Corrigido conflito entre classe `d-flex` do Bootstrap e atributo `hidden` em `filtro-cursos.js` | Márcio |
+| 14 | Vídeo sem alternativa textual e ementa sem acordeão | Adicionada transcrição/resumo textual expansível por aula e acordeão acessível da ementa em `aula.html` | Márcio |
+| 15 | Avaliação por estrelas com atributo ARIA inválido | Substituído `aria-label` em `<span>` neutro por `role="img"` com `aria-label` e ocultação do texto duplicado com `aria-hidden="true"` | Márcio |
 
-### Erro 01 - Títulos e regiões sem organizações semântica
+### Erro 01 - Títulos e regiões sem organização semântica
 
-O título principal da página aparece como H4. Em seguida, as seções voltam ao nível H2. Essa sequência pode dificultar a navegação de pessoas que usam leitores de tela para percorrer a página pelos títulos.
+O título principal da página aparecia quebrado (com `<h1>` duplicado de teste e título principal em `<h6>`/`H4`), dificultando a navegação por cabeçalhos em leitores de tela.
 
-<img width="1083" height="697" alt="image" src="https://github.com/user-attachments/assets/c9b63266-b079-40f7-99c7-71eef47c0339" />
-
-#### Correção 
-
-Foi corrigida a hierarquia semântica dos títulos da página inicial. O título principal agora é H1, seguido pelos títulos das seções em H2 e pelos títulos dos cards em H3
-
-### Erro 03 - Ícones do painel de acessibilidade sem nome
-O nome do menu de acessibilidade não era descrito por leitores de tela
-
-<img width="344" height="247" alt="image" src="https://github.com/user-attachments/assets/fafbd4eb-b552-40e6-b31a-358aed4fe3dc" />
+<img width="1083" height="697" alt="Evidência inicial do erro 01" src="https://github.com/user-attachments/assets/c9b63266-b079-40f7-99c7-99c7d850c039" />
 
 #### Correção
-O botão agora tem o nome acessível “Opções de acessibilidade”, anunciado por leitores de tela.
 
-### Erro 03 - Imagem sem texto alternativo:
+Foi corrigida a hierarquia semântica dos títulos em todas as páginas (`<h1>` único no conteúdo principal, seguido por `<h2>` nas seções e `<h3>` nos cards), além da remoção do cabeçalho de teste em `index.html`.
 
-#### - Evidência
-Abaixo segue a imagem que evidencía que determinada imagem no catálogo de cursos não possuía um texto alternativo descritivo, tornando a imagem totalmente ilegível para usuários com problemas de visão e que dependem de leitores de tela
+![Resolução do erro 01](./evidencias/outras/resolucao_erro_01_index.png)
+
+### Erro 02 - Ícones do painel de acessibilidade sem nome
+
+O botão do menu de acessibilidade não possuía descrição para leitores de tela, e ícones decorativos geravam leitura redundante.
+
+<img width="344" height="247" alt="Evidência do erro 02" src="https://github.com/user-attachments/assets/fafbd4eb-b552-40e6-b31a-358aed4fe3dc" />
+
+#### Correção
+
+O botão passou a ter o nome acessível `"Opções de acessibilidade"` com ícone `aria-hidden="true"`, e todos os ícones decorativos do sistema receberam `aria-hidden="true"`.
+
+### Erro 03 - Imagem sem texto alternativo
+
+#### Evidência
+A imagem do catálogo de cursos não possuía texto alternativo descritivo, tornando-a ilegível para usuários que dependem de leitores de tela.
 
 ![Demonstração do erro 03](./prototipo-ou-sistema/assets/demonstracao_erro_03.jpg)
 
-O texto alternativo foi adicionado em todas as renderizações de imagem do projeto, segue abaixo a evidência de conserto do erro 03:
-
-#### - Correção
+#### Correção
+O texto alternativo foi adicionado em todas as imagens de cursos do projeto:
 
 ![Resolução do erro 03](./prototipo-ou-sistema/assets/resolucao_erro_03.jpg)
 
-### Erro 04 - Foco do teclado invisível:
+### Erro 04 - Foco do teclado invisível
 
-Abaixo segue a demonstração de um botão que ao receber foco via teclado não recebia destaque visual, dificultando a navegabilidade do usuário, que perde o fluxo de navegação se perdendo... O vídeo mostra uma simulação do botão recebendo foco, evidênciando que o mesmo não recebe a borda e o destaque da cor, que são obrigatórios, principalmente para botões.
+Ao receber foco via teclado, botões não exibiam destaque visual suficiente, prejudicando a navegação sequencial.
 
-#### - Evidência
+#### Evidência
 [Clique para acessar o vídeo](./prototipo-ou-sistema/assets/demonstracao_erro_04.mp4)
 
 #### Correção
-
-Abaixo segue a simulação do evento novamente, só que agora com a correção no estilo:
-
 [Clique para acessar o vídeo](./prototipo-ou-sistema/assets/resolucao_erro_04.mp4)
 
-### Erro 07 - Mensagens de erros repetidas
+### Erro 05 - Campos sem rótulos visíveis
 
-Na tela principal de login e cadastro aparecem mensagens de erros repetidas e no campo de receber novidades acontece o mesmo
+#### Evidência
+Na tela de login (`login.html`), os campos de e-mail e senha dependiam apenas de `placeholder` (sem `<label>` associado no HTML), enquanto na busca de `cursos.html` o `<label>` estava oculto com `visually-hidden`. Leitores automáticos podem até não acusar o `placeholder`, mas usuários com baixa visão ou dificuldades cognitivas ficam sem referência permanente do campo.
 
-### Pagina de login
-<img width="456" height="561" alt="image" src="https://github.com/user-attachments/assets/8bfcd342-81d9-4f96-82c0-73e18308c071" />
+![Demonstração do erro 05 - Login sem rótulos](./prototipo-ou-sistema/assets/demonstracao_erro_05.png)
 
-### Pagina de cadastro
-<img width="423" height="593" alt="image" src="https://github.com/user-attachments/assets/1a088235-159c-460e-9f17-92ac7d834cd6" />
-
-### Receba novidades
-<img width="985" height="303" alt="image" src="https://github.com/user-attachments/assets/77b7759f-f8a4-4d90-b264-c6ab7dd887fa" />
+![Demonstração do erro 05 - Busca com rótulo oculto](./prototipo-ou-sistema/assets/demonstracao_erro_05_busca.png)
 
 #### Correção
-Os avisos variam conforme a ação: entrar, criar conta ou receber novidades.
+Foram restaurados e mantidos rótulos `<label for="...">` visíveis, associados programaticamente a todos os campos (`login.html`, `cadastro.html`, `cursos.html` e `aula.html`), além da inclusão de `autocomplete` e envio seguro sem expor senha na URL.
 
-### Erro 08 - Texto sem opção de aumento:
+![Resolução do erro 05 - Login com rótulos e autocomplete](./prototipo-ou-sistema/assets/resolucao_erro_05.png)
 
-#### - Evidência
-A página não oferece nenhum controle para aumentar o texto.
+![Resolução do erro 05 - Busca com rótulo visível](./prototipo-ou-sistema/assets/resolucao_erro_05_busca.png)
+
+### Erro 07 - Mensagens de erro genéricas
+
+Na tela de login e cadastro apareciam mensagens de erro genéricas sem indicar exatamente a ação e o campo afetado.
+
+#### Evidência
+<img width="456" height="561" alt="Evidência login erro 07" src="https://github.com/user-attachments/assets/8bfcd342-81d9-4f96-82c0-73e18308c071" />
+
+#### Correção
+Os avisos agora variam conforme a ação e identificam cada campo inválido com foco automático no resumo de erros.
+
+### Erro 08 - Texto sem opção de aumento
+
+#### Evidência
+A página não oferecia nenhum controle para aumentar o texto.
 
 ![Demonstração do erro 08](./prototipo-ou-sistema/assets/demonstracao_erro_08.jpg)
 
-#### - Correção
+#### Correção
 O painel de acessibilidade ganhou os botões A−, A e A+ (5 níveis, até 200%). Abaixo, o texto em 150%:
 
 ![Resolução do erro 08](./prototipo-ou-sistema/assets/resolucao_erro_08.jpg)
 
-### Erro 09 - Sem alto contraste nem modo escuro:
+### Erro 09 - Sem alto contraste nem modo escuro
 
-#### - Evidência
-A página só existe no tema claro padrão.
+#### Evidência
+A página só existia no tema claro padrão.
 
 ![Demonstração do erro 09](./prototipo-ou-sistema/assets/demonstracao_erro_09.jpg)
 
-#### - Correção
-O painel ganhou as opções de alto contraste e de tema escuro:
+#### Correção
+O painel ganhou as opções de alto contraste e de tema escuro, ambos auditados com 0 violações de contraste WCAG AA:
 
 ![Resolução do erro 09 - alto contraste](./prototipo-ou-sistema/assets/resolucao_erro_09_contraste.jpg)
 
 ![Resolução do erro 09 - tema escuro](./prototipo-ou-sistema/assets/resolucao_erro_09_escuro.jpg)
 
-### Erro 10 - Animações sem opção de desligar:
+### Erro 10 - Animações sem opção de desligar
 
-#### - Evidência
-O vídeo mostra a página de cursos: ao passar o mouse (ou focar com o teclado) o card cresce para a frente, como nos cards da Netflix, e mostra carga horária, nível e o que se aprende. A animação não podia ser desligada.
+#### Evidência
+Ao passar o mouse ou focar o card de curso, havia expansão animada sem opção de desligamento.
 
 [Clique para acessar o vídeo](./prototipo-ou-sistema/assets/demonstracao_erro_10.mp4)
 
-#### - Correção
-O painel ganhou a opção "Reduzir movimento": o card não cresce nem anima, mas continua mostrando as informações.
+#### Correção
+O painel ganhou a opção "Reduzir movimento" e suporte a `Esc` para fechar o painel extra do card:
 
 [Clique para acessar o vídeo](./prototipo-ou-sistema/assets/resolucao_erro_10.mp4)
+
+### Erro 11 - Links inacessíveis (genéricos, inativos e sem sublinhado)
+
+#### Evidência
+Na página de catálogo (`cursos.html`), os 5 botões de acesso tinham texto e nome acessível idênticos (`"Acessar Curso"`, confirmado na aba **Accessibility** do DevTools) apontando para o mesmo endereço genérico (`aula.html`), impedindo usuários de leitores de tela de distinguir o destino na lista de links. Em `aula.html`, os 5 links da playlist (`#aula1` a `#aula5`) eram âncoras mortas sem sublinhado nem troca de conteúdo, além da caixa de alerta `"Limpar busca"` ficar presa na tela por conflito CSS.
+
+![Demonstração do erro 11 - Catálogo com links idênticos](./prototipo-ou-sistema/assets/demonstracao_erro_11.png)
+
+![Demonstração do erro 11 - Playlist da aula sem ação e sem sublinhado](./prototipo-ou-sistema/assets/demonstracao_erro_11_aula.png)
+
+#### Correção
+Cada link do catálogo recebeu `aria-label` descritivo com o nome do curso e rota parametrizada (`aula.html?curso=...`), `perfil.html` recebeu `aria-label` único nos comprovantes, `aula.js` tornou os 5 links da playlist funcionais (com `aria-current`, transcrição dinâmica e anúncio `role="status"`), links de texto mantiveram sublinhado e o alerta `"Limpar busca"` passou a aparecer apenas quando não há resultados.
+
+![Resolução do erro 11 - Catálogo com aria-label único e rota por curso](./prototipo-ou-sistema/assets/resolucao_erro_11.png)
+
+![Resolução do erro 11 - Playlist funcional com aria-current, transcrição e acordeão](./prototipo-ou-sistema/assets/resolucao_erro_11_aula.png)

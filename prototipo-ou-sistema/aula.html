@@ -12,19 +12,19 @@
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
     <header class="sticky-top">
-        <nav class="navbar navbar-expand-lg bg-body border-bottom shadow-sm">
+        <nav class="navbar navbar-expand-lg bg-body border-bottom shadow-sm" aria-label="Navegação principal">
             <div class="container">
-                <h1 class="h5 mb-0">
+                <div class="h5 mb-0">
                     <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
                         <img class="brand-logo" src="assets/Gemini_Generated_Image_jlvelwjlvelwjlve-removebg-preview.png" alt="">
                         <span>TechFlow</span>
                     </a>
-                </h1>
+                </div>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav ms-auto gap-lg-2">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                         <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
                         <li class="nav-item"><a class="nav-link active" aria-current="page" href="cursos.html">Cursos</a></li>
                         <li class="nav-item"><a class="nav-link" href="perfil.html">Meu Perfil</a></li>
@@ -38,61 +38,111 @@
         <div class="container">
             <!-- Introdução do Curso -->
             <section class="mb-4">
-                <nav aria-label="breadcrumb">
+                <nav aria-label="Trilha de navegação">
                     <ol class="breadcrumb small mb-2">
                         <li class="breadcrumb-item"><a class="link-secondary" href="cursos.html">Cursos</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">HTML5</li>
+                        <li class="breadcrumb-item active" aria-current="page" id="curso-breadcrumb">Back-end · PHP &amp; MySQL</li>
                     </ol>
                 </nav>
-                <h2 class="fw-bold">Curso de HTML5 - Fundamentos da Web</h2>
-                <p class="text-body-secondary col-lg-9 mb-0"><strong class="text-body">Introdução:</strong> Neste curso você aprenderá como a internet funciona e como criar a estrutura básica de qualquer site utilizando apenas tags HTML5 semânticas. Conteúdo baseado em playlist gratuita.</p>
+                <h1 class="h2 fw-bold" id="curso-titulo">Desenvolvimento Web PHP &amp; MySQL Avançado</h1>
+                <p class="text-body-secondary col-lg-9 mb-0" id="curso-intro"><strong class="text-body">Introdução:</strong> Domine programação back-end e banco de dados para criar aplicações robustas, seguras e de alta performance com o instrutor João Victor.</p>
             </section>
 
+            <p class="visually-hidden" id="aula-status" role="status" aria-live="polite"></p>
+
             <div class="row g-4">
-                <!-- Player de Vídeo (Incorporado de playlist gratuita) -->
+                <!-- Player de Vídeo e Transcrição -->
                 <section class="col-lg-8">
-                    <div class="card border-0 shadow-sm overflow-hidden">
+                    <div class="card border-0 shadow-sm overflow-hidden mb-4">
                         <div class="ratio ratio-16x9 bg-dark">
-                            <iframe src="https://www.youtube.com/embed/Ejkb_YpuHWs" title="Player de vídeo da aula" allowfullscreen></iframe>
+                            <iframe id="aula-video" src="https://www.youtube.com/embed/Ejkb_YpuHWs" title="Player de vídeo: 01 - Introdução ao PHP Moderno e Arquitetura Web" allowfullscreen></iframe>
                         </div>
                         <div class="card-body p-4">
                             <span class="badge text-bg-primary mb-2">Aula Atual</span>
-                            <h3 class="h5 fw-semibold mb-0">01 - Introdução ao HTML5</h3>
+                            <h2 class="h5 fw-semibold mb-3" id="aula-titulo">01 - Introdução ao PHP Moderno e Arquitetura Web</h2>
+                            <details id="transcricao-detalhes" class="border rounded p-3 bg-body-tertiary">
+                                <summary class="fw-semibold">Transcrição e resumo textual desta aula</summary>
+                                <p class="mt-2 mb-0 text-body-secondary" id="aula-transcricao">Nesta primeira aula apresentamos o ciclo requisição-resposta HTTP, configuração do ambiente PHP 8, separação entre camadas de apresentação e lógica de negócio, além das boas práticas de segurança desde o início do projeto.</p>
+                            </details>
                         </div>
                     </div>
+
+                    <!-- Acordeão acessível da Ementa -->
+                    <section class="card border-0 shadow-sm mb-4" aria-labelledby="titulo-ementa">
+                        <div class="card-body p-4">
+                            <h2 class="h5 fw-bold mb-3" id="titulo-ementa">Ementa e Módulos do Curso</h2>
+                            <div class="accordion" id="ementa-acordeao">
+                                <div class="accordion-item">
+                                    <h3 class="accordion-header">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#modulo1" aria-expanded="true" aria-controls="modulo1">
+                                            Módulo 1: Fundamentos e Estruturação Segura
+                                        </button>
+                                    </h3>
+                                    <div id="modulo1" class="accordion-collapse collapse show" data-bs-parent="#ementa-acordeao">
+                                        <div class="accordion-body">
+                                            Configuração do ambiente, boas práticas de arquitetura e criação de páginas com foco em acessibilidade e semântica.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h3 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#modulo2" aria-expanded="false" aria-controls="modulo2">
+                                            Módulo 2: Persistência, Validação e Integração
+                                        </button>
+                                    </h3>
+                                    <div id="modulo2" class="accordion-collapse collapse" data-bs-parent="#ementa-acordeao">
+                                        <div class="accordion-body">
+                                            Modelagem de dados, autenticação segura, validação de entradas preservando dados do usuário e APIs REST.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h3 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#modulo3" aria-expanded="false" aria-controls="modulo3">
+                                            Módulo 3: Testes, Qualidade e Publicação
+                                        </button>
+                                    </h3>
+                                    <div id="modulo3" class="accordion-collapse collapse" data-bs-parent="#ementa-acordeao">
+                                        <div class="accordion-body">
+                                            Checklist de testes manuais e automatizados, revisão por teclado/leitor de tela e preparação para produção.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
                 </section>
 
                 <!-- Listagem dos Vídeos da Playlist -->
-                <aside class="col-lg-4">
+                <aside class="col-lg-4" aria-label="Playlist de aulas do curso">
                     <div class="card border-0 shadow-sm">
                         <div class="card-header bg-body py-3">
-                            <h3 class="h6 fw-bold mb-0"><i class="bi bi-list-ol me-2 text-primary"></i>Conteúdo do Curso (Playlist)</h3>
+                            <h2 class="h6 fw-bold mb-0"><i class="bi bi-list-ol me-2 text-primary" aria-hidden="true"></i>Conteúdo do Curso (Playlist)</h2>
                         </div>
-                        <ol class="list-group list-group-flush list-group-numbered">
-                            <li class="list-group-item list-group-item-action d-flex align-items-start active" aria-current="true">
-                                <a class="ms-2 me-auto text-reset text-decoration-none" href="#aula1">Introdução ao HTML5 e História da Web</a>
-                                <span class="badge text-bg-light ms-2">15:20</span>
+                        <ol id="playlist-aulas" class="list-group list-group-flush list-group-numbered">
+                            <li id="aula1" class="list-group-item list-group-item-action d-flex align-items-start gap-2 active" aria-current="true">
+                                <a class="ms-2 me-auto text-reset text-decoration-underline" href="#aula1">01 - Introdução ao PHP Moderno e Arquitetura Web</a>
+                                <span class="badge text-bg-light text-dark ms-2">15:20</span>
                             </li>
-                            <li class="list-group-item list-group-item-action d-flex align-items-start">
-                                <a class="ms-2 me-auto text-reset text-decoration-none" href="#aula2">Estrutura Básica de um Documento HTML</a>
-                                <span class="badge text-bg-light ms-2">12:45</span>
+                            <li id="aula2" class="list-group-item list-group-item-action d-flex align-items-start gap-2">
+                                <a class="ms-2 me-auto text-reset text-decoration-underline" href="#aula2">02 - Modelagem Relacional e Consultas no MySQL</a>
+                                <span class="badge text-bg-light text-dark ms-2">18:45</span>
                             </li>
-                            <li class="list-group-item list-group-item-action d-flex align-items-start">
-                                <a class="ms-2 me-auto text-reset text-decoration-none" href="#aula3">Títulos, Parágrafos e Quebras de Linha</a>
-                                <span class="badge text-bg-light ms-2">18:10</span>
+                            <li id="aula3" class="list-group-item list-group-item-action d-flex align-items-start gap-2">
+                                <a class="ms-2 me-auto text-reset text-decoration-underline" href="#aula3">03 - Autenticação, Sessões Seguras e Validação</a>
+                                <span class="badge text-bg-light text-dark ms-2">21:10</span>
                             </li>
-                            <li class="list-group-item list-group-item-action d-flex align-items-start">
-                                <a class="ms-2 me-auto text-reset text-decoration-none" href="#aula4">Listas Ordenadas e Não Ordenadas</a>
-                                <span class="badge text-bg-light ms-2">14:00</span>
+                            <li id="aula4" class="list-group-item list-group-item-action d-flex align-items-start gap-2">
+                                <a class="ms-2 me-auto text-reset text-decoration-underline" href="#aula4">04 - Construção de APIs REST em PHP</a>
+                                <span class="badge text-bg-light text-dark ms-2">19:30</span>
                             </li>
-                            <li class="list-group-item list-group-item-action d-flex align-items-start">
-                                <a class="ms-2 me-auto text-reset text-decoration-none" href="#aula5">Links, Âncoras e Formulários</a>
-                                <span class="badge text-bg-light ms-2">22:30</span>
+                            <li id="aula5" class="list-group-item list-group-item-action d-flex align-items-start gap-2">
+                                <a class="ms-2 me-auto text-reset text-decoration-underline" href="#aula5">05 - Segurança, Testes e Publicação</a>
+                                <span class="badge text-bg-light text-dark ms-2">22:15</span>
                             </li>
                         </ol>
                         <div class="card-footer bg-body p-3">
-                            <!-- Botão para ir à página de finalização -->
-                            <a class="btn btn-success w-100 fw-semibold" href="conclusao.html"><i class="bi bi-patch-check me-1"></i> Concluir Curso e Gerar Certificado</a>
+                            <a id="btn-concluir-curso" class="btn btn-success w-100 fw-semibold" href="conclusao.html"><i class="bi bi-patch-check me-1" aria-hidden="true"></i> Concluir Curso e Gerar Certificado</a>
                         </div>
                     </div>
                 </aside>
@@ -103,7 +153,7 @@
                 <div class="col-lg-8">
                     <div class="card border-0 shadow-sm mb-4">
                         <div class="card-body p-4">
-                            <h3 class="h5 fw-bold mb-4">Avaliação e Feedback do Curso</h3>
+                            <h2 class="h5 fw-bold mb-4">Avaliação e Feedback do Curso</h2>
                             <form action="#" method="post" data-validar data-sucesso="Avaliação enviada. Obrigado pelo seu feedback!">
                                 <div class="mb-3">
                                     <label for="nota" class="form-label fw-medium">Sua nota para este curso</label>
@@ -119,34 +169,34 @@
                                     <label for="comentario" class="form-label fw-medium">Deixe seu comentário</label>
                                     <textarea class="form-control" id="comentario" name="comentario" rows="4" placeholder="O que você achou da didática e do conteúdo?" required></textarea>
                                 </div>
-                                <button type="submit" class="btn btn-primary px-4"><i class="bi bi-send me-1"></i> Enviar Avaliação</button>
+                                <button type="submit" class="btn btn-primary px-4"><i class="bi bi-send me-1" aria-hidden="true"></i> Enviar Avaliação</button>
                             </form>
                         </div>
                     </div>
 
-                    <h4 class="h6 fw-bold text-uppercase text-body-secondary mb-3">Comentários dos Alunos (2)</h4>
+                    <h2 class="h6 fw-bold text-uppercase text-body-secondary mb-3">Comentários dos Alunos (2)</h2>
                     <div class="vstack gap-3">
                         <article class="card border-0 shadow-sm">
                             <div class="card-body d-flex gap-3 p-4">
-                                <i class="bi bi-person-circle fs-2 text-body-tertiary"></i>
+                                <i class="bi bi-person-circle fs-2 text-body-tertiary" aria-hidden="true"></i>
                                 <div>
                                     <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                                         <strong>Maria Silva</strong>
-                                        <span class="text-warning small" aria-label="Nota: 5 de 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
-                                        <span class="small text-body-secondary">5/5</span>
+                                        <span class="text-warning small" role="img" aria-label="Nota: 5 de 5 estrelas"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i></span>
+                                        <span class="small text-body-secondary" aria-hidden="true">5/5</span>
                                     </div>
-                                    <p class="text-body-secondary mb-0">"Ótima seleção de vídeos! A explicação sobre tags semânticas ajudou muito no meu trabalho da faculdade."</p>
+                                    <p class="text-body-secondary mb-0">"Ótima seleção de vídeos e transcrições! A explicação ajudou muito no meu trabalho da faculdade."</p>
                                 </div>
                             </div>
                         </article>
                         <article class="card border-0 shadow-sm">
                             <div class="card-body d-flex gap-3 p-4">
-                                <i class="bi bi-person-circle fs-2 text-body-tertiary"></i>
+                                <i class="bi bi-person-circle fs-2 text-body-tertiary" aria-hidden="true"></i>
                                 <div>
                                     <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                                         <strong>João Santos</strong>
-                                        <span class="text-warning small" aria-label="Nota: 4 de 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></span>
-                                        <span class="small text-body-secondary">4/5</span>
+                                        <span class="text-warning small" role="img" aria-label="Nota: 4 de 5 estrelas"><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star" aria-hidden="true"></i></span>
+                                        <span class="small text-body-secondary" aria-hidden="true">4/5</span>
                                     </div>
                                     <p class="text-body-secondary mb-0">"Conteúdo bem direto ao ponto. Recomendo para quem está começando."</p>
                                 </div>
@@ -158,13 +208,26 @@
         </div>
     </main>
 
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
     <footer class="bg-body border-top py-4 mt-5">
         <div class="container text-center">
-            <a class="small link-secondary link-underline-opacity-0" href="cursos.html"><i class="bi bi-arrow-left me-1"></i>Voltar para a lista de cursos</a>
+            <p class="small text-body-secondary mb-2">TechFlow - Plataforma de cursos de tecnologia &copy; 2026</p>
+            <a class="small link-secondary" href="cursos.html"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Voltar para a lista de cursos</a>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/aula.js"></script>
     <script src="js/formulario.js"></script>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        if (window.VLibras) { new window.VLibras.Widget("https://vlibras.gov.br/app"); }
+    </script>
 </body>
 </html>
