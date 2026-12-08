@@ -69,14 +69,15 @@ Projeto integrado da disciplina **Acessibilidade em Sistemas Computacionais**
 
 ---
 
-## 5. Estrutura de Pastas
+## 5. Estrutura de Pastas e Execução Local
 
-Segue a seção 11 da proposta. O sistema fica em `prototipo-ou-sistema/` (HTML na raiz, `css/`, `js/` e `assets/`). Os demais entregáveis ficam organizados nas pastas oficiais abaixo:
+Segue a seção 11 da proposta. O sistema fica em `prototipo-ou-sistema/` (HTML na raiz, `css/`, `js/` e `assets/`). Os demais entregáveis estão organizados nas pastas oficiais abaixo:
 
 ```text
 techflow/
 ├── README.md
 ├── relatorio-grupo.pdf
+├── apresentacao.html
 ├── apresentacao.pdf
 ├── docs/
 │   └── Proposta_trabalho_final.pdf
@@ -93,10 +94,10 @@ techflow/
 │   ├── js/
 │   │   ├── acessibilidade.js
 │   │   ├── aula.js
-│   │   ├── formulario.js
-│   │   └── filtro-cursos.js
+│   │   ├── filtro-cursos.js
+│   │   └── formulario.js
 │   └── assets/
-│       └── (banners dos cursos, logo, avatar local e imagens/vídeos de evidência)
+│       └── (logo, avatar SVG, banners dos cursos e capturas/vídeos de evidência)
 ├── personas/
 │   └── personas.pdf
 ├── jornada-e-fluxo/
@@ -107,19 +108,22 @@ techflow/
 ├── diagnostico/
 │   └── matriz-de-problemas.pdf
 ├── evidencias/
-│   ├── teclado/
-│   ├── zoom/
-│   ├── contraste/
-│   ├── ferramenta/
-│   └── outras/
+│   ├── teclado/       (skip link, foco visível, painel via Tab e resumo de erros)
+│   ├── zoom/          (ampliações 200%/300%, mobile 375px e resolução Erro 08 e 12)
+│   ├── contraste/     (temas claro, escuro, alto contraste e resolução Erro 09)
+│   ├── ferramenta/    (auditoria axe-core comparativa em PNG e PDF)
+│   └── outras/        (evidências adicionais dos Erros 01, 03, 05, 06, 11 e 12)
 ├── diario-individual/
-│   └── diario_individual_marcio_robert.pdf
+│   └── diario_individual_marcio_robert.pdf  (João, Luis e Vitor Lucas consolidaram Ficha + Diário no PDF abaixo)
 └── ficha-individual/
     ├── Relatório_Individual_Vitor_Lucas.pdf
     ├── relatorio_individual_joao_victor.pdf
     ├── relatorio_individual_luis_felipe.pdf
     └── relatorio_individual_marcio_robert.pdf
 ```
+
+- **Branches do repositório:** `main` contém a versão final corrigida da plataforma e toda a documentação consolidada; `site-erros` mantém a versão com as barreiras intencionais aplicadas no protótipo para demonstração comparativa antes e depois.
+- **Como executar localmente:** na raiz do repositório, execute `python -m http.server 5502 --directory .` e acesse `http://127.0.0.1:5502/prototipo-ou-sistema/index.html` (ou `http://127.0.0.1:5502/apresentacao.html` para abrir os slides).
 
 ---
 
