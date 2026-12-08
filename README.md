@@ -213,6 +213,18 @@ Foram restaurados e mantidos rótulos `<label for="...">` visíveis, associados 
 
 ![Resolução do erro 05 - Busca com rótulo visível](./prototipo-ou-sistema/assets/resolucao_erro_05_busca.png)
 
+### Erro 06 - Perda de dados após erro de envio
+
+#### Evidência
+Quando havia erro no preenchimento de formulários (como deixar e-mail ou senha pendentes ao criar conta em `cadastro.html`), o envio falho limpava os campos já digitados (como o nome `"Roberto Lima"`), obrigando o usuário a redigitar tudo desde o início — barreira severa para usuários com tremores nas mãos ou cansaço.
+
+![Demonstração do erro 06 - Dados perdidos após erro](./prototipo-ou-sistema/assets/demonstracao_erro_06.png)
+
+#### Correção
+A validação em `js/formulario.js` passou a ocorrer no cliente sem recarregamento nem `form.reset()` quando há erro, preservando integralmente os dados preenchidos (`"Roberto Lima"` permanece intacto no campo) enquanto exibe o resumo clicável de erros com foco.
+
+![Resolução do erro 06 - Dados preservados após erro](./prototipo-ou-sistema/assets/resolucao_erro_06.png)
+
 ### Erro 07 - Mensagens de erro genéricas
 
 Na tela de login e cadastro apareciam mensagens de erro genéricas sem indicar exatamente a ação e o campo afetado.
@@ -276,3 +288,15 @@ Cada link do catálogo recebeu `aria-label` descritivo com o nome do curso e rot
 ![Resolução do erro 11 - Catálogo com aria-label único e rota por curso](./prototipo-ou-sistema/assets/resolucao_erro_11.png)
 
 ![Resolução do erro 11 - Playlist funcional com aria-current, transcrição e acordeão](./prototipo-ou-sistema/assets/resolucao_erro_11_aula.png)
+
+### Erro 12 - Rolagem horizontal em telas pequenas e zoom
+
+#### Evidência
+Com largura mínima fixa aplicada ao card de curso (`min-width: 520px`), a página `cursos.html` quebrava o layout em telas estreitas e zoom elevado (`375px`), gerando `scrollWidth: 532px` (> `innerWidth: 375px`), corte lateral do texto dos cursos e barra de rolagem horizontal na parte inferior da tela.
+
+![Demonstração do erro 12 - Rolagem horizontal em 375px](./prototipo-ou-sistema/assets/demonstracao_erro_12.png)
+
+#### Correção
+O layout fluido do Bootstrap foi mantido sem larguras mínimas fixas e a ampliação no hover/foco dos cards ficou restrita ao desktop sem aumento de fonte (`styles.css`). Na reauditoria em `375px`, `scrollWidth` caiu para `360px` (≤ `375px`), eliminando totalmente a rolagem horizontal (0 overflow também em 640px e 426px).
+
+![Resolução do erro 12 - Refluxo sem rolagem horizontal em 375px](./prototipo-ou-sistema/assets/resolucao_erro_12.png)
