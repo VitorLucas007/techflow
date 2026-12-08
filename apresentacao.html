@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechFlow — Apresentação Final de Acessibilidade Web</title>
+  <style>
+    :root {
+      --navy-deep: #062036;
+      --navy: #082e4f;
+      --teal: #066178;
+      --teal-soft: #e0f4f7;
+      --emerald: #0b7a62;
+      --emerald-soft: #dcfce7;
+      --emerald-ink: #166534;
+      --crimson-soft: #fee2e2;
+      --crimson-ink: #991b1b;
+      --ink: #0f172a;
+      --ink-muted: #334155;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --slide-w: 1280px;
+      --slide-h: 720px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--ink);
+    }
+
+    @media screen {
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #091420;
+      }
+
+      #stage {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #deck {
+        position: relative;
+        width: var(--slide-w);
+        height: var(--slide-h);
+        transform-origin: center center;
+        box-shadow: 0 28px 75px rgba(0, 0, 0, 0.55);
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        display: none;
+      }
+
+      .slide.active {
+        display: flex;
+      }
+
+      #hud {
+        position: fixed;
+        right: 22px;
+        bottom: 18px;
+        z-index: 999;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: rgba(6, 32, 54, 0.88);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+
+      #hud button {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s ease;
+      }
+
+      #hud button:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      #hud button:focus-visible {
+        outline: 2px solid #5eead4;
+        outline-offset: 2px;
+      }
+
+      #hud-counter {
+        min-width: 54px;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    @media print {
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+
+      html, body {
+        width: 1280px;
+        background: #fff;
+      }
+
+      #hud {
+        display: none !important;
+      }
+
+      #stage, #deck {
+        display: block !important;
+        position: static !important;
+        width: 1280px !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+      }
+
+      .slide {
+        display: flex !important;
+        position: static !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    /* Estrutura base de cada slide 1280x720 */
+    .slide {
+      width: var(--slide-w);
+      height: var(--slide-h);
+      padding: 26px 44px 24px;
+      flex-direction: column;
+      background: linear-gradient(180deg, #ffffff 0%, #eff6f9 100%);
+      border-top: 9px solid var(--navy);
+      overflow: hidden;
+    }
+
+    /* Slide 1 - Capa Hero Escura */
+    .slide-hero {
+      border-top: none;
+      background: radial-gradient(circle at 85% 18%, rgba(11, 122, 98, 0.34) 0%, transparent 45%),
+                  linear-gradient(135deg, #062036 0%, #093b5c 55%, #066178 100%);
+      color: #ffffff;
+      padding: 40px 52px 36px;
+      justify-content: space-between;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #dff5f7;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    .hero-num {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .hero-main {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin: 8px 0;
+    }
+
+    .hero-logo-wrap {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-logo-wrap img {
+      height: 88px;
+      width: auto;
+      display: block;
+    }
+
+    .slide-hero h1.hero-title {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.12;
+      margin: 0 0 12px;
+      padding: 0;
+      border: none;
+      color: #ffffff;
+      letter-spacing: -0.4px;
+    }
+
+    .hero-subtitle {
+      font-size: 21.5px;
+      line-height: 1.38;
+      margin: 0;
+      color: #d4eef2;
+      font-weight: 500;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.95fr 1.2fr;
+      gap: 18px;
+    }
+
+    .hero-glass-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .hero-glass-label {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #8be0ea;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-glass-value {
+      font-size: 17px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .slide-hero code {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .hero-order-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 14px;
+      padding: 14px 22px;
+    }
+
+    .hero-order-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #e0f4f7;
+      white-space: nowrap;
+    }
+
+    .hero-order-steps {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .hero-step {
+      background: #ffffff;
+      color: var(--navy-deep);
+      font-size: 15.5px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hero-arrow {
+      color: #7ee3ef;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    /* Cabeçalho dos slides de conteúdo */
+    .slide-header {
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .slide-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 12px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .wcag-badge {
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .slide-num {
+      color: #475569;
+      font-weight: 800;
+      font-size: 15px;
+      margin-left: 8px;
+    }
+
+    .slide h1 {
+      color: #06243d;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0;
+      padding-bottom: 8px;
+      border-bottom: 3.5px solid var(--teal);
+      letter-spacing: -0.3px;
+    }
+
+    /* Corpo principal preenchido */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .cols-2 {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(8, 46, 79, 0.05);
+      min-height: 0;
+    }
+
+    .card h2 {
+      font-size: 19.5px;
+      font-weight: 800;
+      color: #05586e;
+      margin: 0 0 10px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid #e2eef2;
+      flex-shrink: 0;
+    }
+
+    .feature-list {
+      margin: 0;
+      padding-left: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: 6px;
+    }
+
+    .feature-list li {
+      font-size: 16.5px;
+      line-height: 1.38;
+      color: #1e293b;
+    }
+
+    .feature-list li strong {
+      color: var(--navy-deep);
+    }
+
+    code {
+      font-family: Consolas, 'Cascadia Code', monospace;
+      font-size: 0.9em;
+      background: #eaf2f6;
+      color: #064354;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    /* Cards de comparação Antes x Depois */
+    .comp-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .comp-item {
+      background: #f8fbfd;
+      border: 1px solid #d5e4eb;
+      border-radius: 11px;
+      padding: 11px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .comp-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .comp-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15.5px;
+      line-height: 1.34;
+      color: #1e293b;
+    }
+
+    .comp-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .badge-antes {
+      background: var(--crimson-soft);
+      color: var(--crimson-ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .badge-depois {
+      background: var(--emerald-soft);
+      color: var(--emerald-ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .badge-acao {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Faixa inferior de transição para plataforma */
+    .demo-cue {
+      background: linear-gradient(90deg, #062036 0%, #066178 100%);
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 5px 15px rgba(6, 32, 54, 0.14);
+      flex-shrink: 0;
+    }
+
+    .demo-cue-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .live-dot {
+      background: #10b981;
+      color: #042f2e;
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .demo-cue-right {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ecfeff;
+    }
+
+    /* Slide 2 - Personas e fluxo */
+    .flow-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .flow-chip {
+      background: var(--teal-soft);
+      color: var(--navy-deep);
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    .flow-sep {
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .persona-box {
+      border-radius: 12px;
+      padding: 15px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .persona-mariana {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 6px solid var(--teal);
+    }
+
+    .persona-roberto {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 6px solid var(--emerald);
+    }
+
+    .persona-name {
+      font-size: 18.5px;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+
+    .persona-desc {
+      font-size: 16px;
+      line-height: 1.4;
+      color: #1e293b;
+      margin: 0;
+    }
+
+    .banner-callout {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 7px solid var(--emerald);
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 16.5px;
+      line-height: 1.38;
+      color: #0f172a;
+      flex-shrink: 0;
+    }
+
+    /* Slide 8 - Resultados & Encerramento */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--emerald);
+      border-radius: 14px;
+      padding: 16px 20px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(8, 46, 79, 0.05);
+    }
+
+    .kpi-num {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .kpi-label {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.34;
+      color: var(--ink-muted);
+    }
+
+    .closing-bar {
+      background: linear-gradient(90deg, #062036 0%, #093b5c 100%);
+      color: #ffffff;
+      padding: 13px 22px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .closing-repo {
+      color: #8be0ea;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main id="stage" aria-label="Apresentação TechFlow">
+    <div id="deck">
+
+      <!-- SLIDE 1: CAPA -->
+      <section class="slide slide-hero active" data-slide="1">
+        <div class="hero-top">
+          <span class="hero-pill">APRESENTAÇÃO FINAL · PROJETO INTEGRADO</span>
+          <span class="hero-num">1 / 8</span>
+        </div>
+
+        <div class="hero-main">
+          <div class="hero-logo-wrap">
+            <img src="./prototipo-ou-sistema/assets/Gemini_Generated_Image_jlvelwjlvelwjlve-removebg-preview.png" alt="Logo TechFlow" />
+          </div>
+          <div>
+            <h1 class="hero-title">TechFlow — Plataforma de Cursos Acessível (MVP)</h1>
+            <p class="hero-subtitle">Diagnóstico, Implementação Funcional e Demonstração Ao Vivo de Acessibilidade Web</p>
+          </div>
+        </div>
+
+        <div class="hero-meta-grid">
+          <div class="hero-glass-box">
+            <div class="hero-glass-label">Disciplina &amp; Instituição</div>
+            <div class="hero-glass-value">Acessibilidade em Sistemas Computacionais<br/>TSI · UESPI</div>
+          </div>
+          <div class="hero-glass-box">
+            <div class="hero-glass-label">Docente Responsável</div>
+            <div class="hero-glass-value">Prof. José Bringel Filho<br/>github.com/VitorLucas007/techflow</div>
+          </div>
+          <div class="hero-glass-box">
+            <div class="hero-glass-label">Formato Ao Vivo (2 Abas)</div>
+            <div class="hero-glass-value">Aba 1: <code>site-erros</code> (com barreiras)<br/>Aba 2: <code>main</code> (100% corrigida)</div>
+          </div>
+        </div>
+
+        <div class="hero-order-bar">
+          <span class="hero-order-title">Ordem de apresentação:</span>
+          <div class="hero-order-steps">
+            <span class="hero-step">1. Vitor Lucas</span>
+            <span class="hero-arrow">→</span>
+            <span class="hero-step">2. Luis Felipe</span>
+            <span class="hero-arrow">→</span>
+            <span class="hero-step">3. João Victor</span>
+            <span class="hero-arrow">→</span>
+            <span class="hero-step">4. Vitor Emanuel</span>
+            <span class="hero-arrow">→</span>
+            <span class="hero-step">5. Márcio Robert</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: VISÃO GERAL & PERSONAS -->
+      <section class="slide" data-slide="2">
+        <header class="slide-header">
+          <div class="slide-meta-row">
+            <span class="tag-pill">VISÃO GERAL · VITOR LUCAS</span>
+            <span class="slide-num">2 / 8</span>
+          </div>
+          <h1>Projeto TechFlow, Personas e Dinâmica da Demonstração</h1>
+        </header>
+
+        <div class="slide-body">
+          <div class="cols-2">
+            <div class="card">
+              <h2>O MVP TechFlow (7 Telas Integradas)</h2>
+              <div class="flow-chips" aria-label="Fluxo da tarefa principal">
+                <span class="flow-chip">Início</span><span class="flow-sep">→</span>
+                <span class="flow-chip">Login / Cadastro</span><span class="flow-sep">→</span>
+                <span class="flow-chip">Catálogo</span><span class="flow-sep">→</span>
+                <span class="flow-chip">Aula</span><span class="flow-sep">→</span>
+                <span class="flow-chip">Conclusão / Perfil</span>
+              </div>
+              <ul class="feature-list">
+                <li><strong>Problema investigado:</strong> barreiras frequentes de teclado, hierarquia semântica, contraste, rótulos visíveis, links repetidos, mídia e formulários que perdem dados.</li>
+                <li><strong>Tecnologias e escopo:</strong> HTML5, CSS3/Bootstrap e JavaScript puro no front-end, com autenticação, busca, aula e certificados simulados localmente.</li>
+                <li><strong>Objetivo:</strong> demonstrar o fluxo educacional completo de forma autônoma para diferentes perfis de usuários.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2>Personas-Alvo que Guiaram os Testes</h2>
+              <div class="comp-stack">
+                <div class="persona-box persona-mariana">
+                  <div class="persona-name">Mariana Souza (34 anos) — Baixa Visão</div>
+                  <p class="persona-desc">Acessa com <strong>zoom de 200% a 300%</strong>, alto contraste e leitura em voz alta quando há fadiga visual. Precisa de busca clara, <strong>transcrição textual</strong>, ementa estruturada e <strong>zero rolagem horizontal</strong>.</p>
+                </div>
+                <div class="persona-box persona-roberto">
+                  <div class="persona-name">Roberto Lima (58 anos) — Tremores nas Mãos</div>
+                  <p class="persona-desc">Navega prioritariamente pelo <strong>teclado</strong> (<code>Tab</code>, <code>Enter</code>, <code>Esc</code>). Precisa de <strong>foco altamente visível</strong>, botões <code>≥ 44px</code>, redução de movimento e formulários que <strong>preservem os dados</strong> ao errar.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="banner-callout">
+            <strong>Como será nossa apresentação:</strong> cada integrante resume sua contribuição no slide e alterna imediatamente para as duas abas abertas — <strong>Aba 1 (<code>site-erros</code>) × Aba 2 (<code>main</code> corrigida)</strong> — na ordem de construção do sistema.
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: PARTE 1 - VITOR LUCAS -->
+      <section class="slide" data-slide="3">
+        <header class="slide-header">
+          <div class="slide-meta-row">
+            <span class="tag-pill">PARTE 1 DE 5 · VITOR LUCAS</span>
+            <div class="header-badges">
+              <span class="wcag-badge">Erro 01 · WCAG 1.3.1</span>
+              <span class="wcag-badge">Erro 02 · WCAG 4.1.2</span>
+              <span class="wcag-badge">Erro 07 · WCAG 3.3.1 / 3.3.3</span>
+            </div>
+            <span class="slide-num">3 / 8</span>
+          </div>
+          <h1>Estrutura Semântica, Ícones e Mensagens de Erro</h1>
+        </header>
+
+        <div class="slide-body">
+          <div class="cols-2">
+            <div class="card">
+              <h2>Frente Principal &amp; Correções</h2>
+              <ul class="feature-list">
+                <li><strong>Personas e estrutura inicial:</strong> definição das personas Mariana e Roberto e criação do esqueleto HTML base das 7 telas do sistema.</li>
+                <li><strong>Erro 01 — Cabeçalhos e regiões:</strong> remoção do título duplicado no topo, adoção de <code>&lt;h1&gt;</code> único no conteúdo principal e hierarquia estrita <code>h1 → h2 → h3</code>.</li>
+                <li><strong>Erro 02 — Painel sem nome acessível:</strong> inclusão de <code>aria-label="Opções de acessibilidade"</code> no botão flutuante para leitura correta em leitores de tela.</li>
+                <li><strong>Erro 07 — Mensagens genéricas:</strong> substituição de avisos vagos por erros específicos por campo, com <code>aria-invalid</code> e linguagem clara.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2>Comparação Ao Vivo: Aba 1 × Aba 2</h2>
+              <div class="comp-stack">
+                <div class="comp-item">
+                  <div class="comp-title">1. Hierarquia semântica (<code>index.html</code>)</div>
+                  <div class="comp-line"><span class="badge-antes">ANTES · Aba 1</span><span class="comp-text"><code>&lt;h1&gt; TechFlow&lt;/h1&gt;</code> duplicado no topo e chamada principal marcada como <code>&lt;h6&gt;</code>.</span></div>
+                  <div class="comp-line"><span class="badge-depois">DEPOIS · Aba 2</span><span class="comp-text"><code>&lt;h1&gt;</code> único no banner principal + marcos e níveis <code>h2 / h3</code> consistentes.</span></div>
+                </div>
+                <div class="comp-item">
+                  <div class="comp-title">2. Botão de acessibilidade (DevTools)</div>
+                  <div class="comp-line"><span class="badge-antes">ANTES · Aba 1</span><span class="comp-text">Botão exibindo apenas ícone visual, sem <code>aria-label</code> descritivo.</span></div>
+                  <div class="comp-line"><span class="badge-depois">DEPOIS · Aba 2</span><span class="comp-text">Nome acessível <code>"Opções de acessibilidade"</code> anunciado ao focar.</span></div>
+                </div>
+                <div class="comp-item">
+                  <div class="comp-title">3. Mensagens no envio vazio (<code>cadastro.html</code>)</div>
+                  <div class="comp-line"><span class="badge-antes">ANTES · Aba 1</span><span class="comp-text">Aviso único genérico: <em>"Ocorreu um erro. Tente novamente."</em></span></div>
+                  <div class="comp-line"><span class="badge-depois">DEPOIS · Aba 2</span><span class="comp-text">Erro específico por campo indicando exatamente o que corrigir.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-cue">
+            <div class="demo-cue-left"><span class="live-dot">▶ AO VIVO</span> Demonstração · Vitor Lucas</div>
+            <div class="demo-cue-right">Aba 1 → Aba 2 · index.html e cadastro.html</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: PARTE 2 - LUIS FELIPE -->
+      <section class="slide" data-slide="4">
+        <header class="slide-header">
+          <div class="slide-meta-row">
+            <span class="tag-pill">PARTE 2 DE 5 · LUIS FELIPE</span>
+            <div class="header-badges">
+              <span class="wcag-badge">Erro 03 · WCAG 1.1.1</span>
+              <span class="wcag-badge">Erro 04 · WCAG 2.4.1 / 2.4.7</span>
+            </div>
+            <span class="slide-num">4 / 8</span>
+          </div>
+          <h1>Auditoria Inicial, Texto Alternativo e Foco de Teclado</h1>
+        </header>
+
+        <div class="slide-body">
+          <div class="cols-2">
+            <div class="card">
+              <h2>Auditoria &amp; Diretrizes Propostas</h2>
+              <ul class="feature-list">
+                <li><strong>Varredura sistemática dos templates:</strong> inspeção completa das telas combinando critérios da WCAG 2.1, eMAG, ferramenta AsesWeb e revisão manual.</li>
+                <li><strong>Erro 03 — Conteúdo não textual:</strong> especificação e validação de <code>alt</code> descritivo em todos os banners dos cursos, avatar local SVG contextual e <code>aria-hidden="true"</code> nos ícones decorativos.</li>
+                <li><strong>Erro 04 — Operação por teclado:</strong> recomendação e validação do link de salto <em>"Pular para o conteúdo principal"</em> e do contorno <code>:focus-visible</code> de <code>3px</code> em 100% dos controles interativos.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2>Comparação Ao Vivo: Aba 1 × Aba 2</h2>
+              <div class="comp-stack">
+                <div class="comp-item">
+                  <div class="comp-title">1. Imagens, avatar e ícones (<code>cursos.html</code> e <code>perfil.html</code>)</div>
+                  <div class="comp-line"><span class="badge-antes">ANTES · Aba 1</span><span class="comp-text">Ícones decorativos sem <code>aria-hidden</code>, avatar externo provisório (<code>placehold.co</code>) e contraste inicial menor (registros originais no README).</span></div>
+                  <div class="comp-line"><span class="badge-depois">DEPOIS · Aba 2</span><span class="comp-text">Banners com <code>alt</code> detalhado, avatar local SVG acessível e ícones silenciados para leitor de tela.</span></div>
+                </div>
+                <div class="comp-item">
+                  <div class="comp-title">2. Navegação integral via tecla <code>Tab</code></div>
+                  <div class="comp-line"><span class="badge-acao">AO VIVO · Aba 2</span><span class="comp-text">No 1º <code>Tab</code> surge <em>"Pular para o conteúdo principal"</em>; avançando pela página, o anel de foco de <code>3px</code> destaca menu, busca e botões sem depender de mouse.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-cue">
+            <div class="demo-cue-left"><span class="live-dot">▶ AO VIVO</span> Demonstração · Luis Felipe</div>
+            <div class="demo-cue-right">Aba 1 → Aba 2 · cursos.html, perfil.html e Tab</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: PARTE 3 - JOÃO VICTOR -->
+      <section class="slide" data-slide="5">
+        <header class="slide-header">
+          <div class="slide-meta-row">
+            <span class="tag-pill">PARTE 3 DE 5 · JOÃO VICTOR</span>
+            <div class="header-badges">
+              <span class="wcag-badge">Erro 08 · WCAG 1.4.4</span>
+              <span class="wcag-badge">Erro 09 · WCAG 1.4.3 / 1.4.6</span>
+              <span class="wcag-badge">Erro 10 · WCAG 2.3.3 / 4.1.3</span>
+            </div>
+            <span class="slide-num">5 / 8</span>
+          </div>
+          <h1>JavaScript Acessível e Painel de Acessibilidade</h1>
+        </header>
+
+        <div class="slide-body">
+          <div class="cols-2">
+            <div class="card">
+              <h2>Scripts &amp; Recursos Implementados</h2>
+              <ul class="feature-list">
+                <li><strong>Scripts e estrutura:</strong> criação de <code>acessibilidade.js</code>, <code>filtro-cursos.js</code> e <code>formulario.js</code>, além da organização oficial das pastas.</li>
+                <li><strong>Erro 08 — Tamanho do texto:</strong> botões <code>A−</code>, <code>A</code> e <code>A+</code> em 5 níveis até <code>200%</code> com persistência automática em <code>localStorage</code>.</li>
+                <li><strong>Erro 09 — Temas e alvos:</strong> <strong>Tema Escuro</strong>, <strong>Alto Contraste</strong>, alvos <code>≥ 44px</code> e paleta corrigida (<code>#066178</code> e <code>#0b7a62</code>).</li>
+                <li><strong>Erro 10 e Filtro:</strong> opção <em>"Reduzir movimento"</em>, fechamento com <code>Esc</code> e busca sem acento anunciada via <code>role="status"</code>.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2>Demonstração Ao Vivo na Plataforma</h2>
+              <div class="comp-stack">
+                <div class="comp-item">
+                  <div class="comp-title">1. Painel de Acessibilidade (Erros 08 e 09)</div>
+                  <div class="comp-line"><span class="badge-acao">AO VIVO · Aba 2</span><span class="comp-text">Acionar <code>A+</code>, alternar <strong>Tema Escuro</strong>, ligar <strong>Alto Contraste</strong> e <strong>Botões Maiores</strong> (comparando com o contraste menor <code>#087f9c</code> da Aba 1).</span></div>
+                </div>
+                <div class="comp-item">
+                  <div class="comp-title">2. Animação nos cards (Erro 10 em <code>cursos.html</code>)</div>
+                  <div class="comp-line"><span class="badge-antes">ANTES · Aba 1</span><span class="comp-text">Card expande no foco/hover sem opção de fechar pela tecla <code>Esc</code>.</span></div>
+                  <div class="comp-line"><span class="badge-depois">DEPOIS · Aba 2</span><span class="comp-text">Tecla <code>Esc</code> fecha o detalhe e <em>"Reduzir movimento"</em> desliga a animação.</span></div>
+                </div>
+                <div class="comp-item">
+                  <div class="comp-title">3. Filtro acessível (<code>filtro-cursos.js</code>)</div>
+                  <div class="comp-line"><span class="badge-acao">AO VIVO · Aba 2</span><span class="comp-text">Buscar <code>"mobile"</code> anuncia <code>"1 curso encontrado"</code>; busca sem resultado exibe o botão <em>"Limpar busca"</em>.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-cue">
+            <div class="demo-cue-left"><span class="live-dot">▶ AO VIVO</span> Demonstração · João Victor</div>
+            <div class="demo-cue-right">Aba 1 → Aba 2 · Painel de Acessibilidade e filtro</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: PARTE 4 - VITOR EMANUEL -->
+      <section class="slide" data-slide="6">
+        <header class="slide-header">
+          <div class="slide-meta-row">
+            <span class="tag-pill">PARTE 4 DE 5 · VITOR EMANUEL</span>
+            <div class="header-badges">
+              <span class="wcag-badge">Erro 06 · WCAG 3.3.1 / 3.3.4</span>
+              <span class="wcag-badge">Erro 12 · WCAG 1.4.10</span>
+            </div>
+            <span class="slide-num">6 / 8</span>
+          </div>
+          <h1>Preservação de Dados e Responsividade sem Overflow</h1>
+        </header>
+
+        <div class="slide-body">
+          <div class="cols-2">
+            <div class="card">
+              <h2>Estilização &amp; Experiência Sem Retrabalho</h2>
+              <ul class="feature-list">
+                <li><strong>Frente de estilização e responsividade:</strong> formulação visual dos componentes e garantia de adaptação fluida em diferentes resoluções e níveis de ampliação.</li>
+                <li><strong>Erro 06 — Preservação após erro de envio:</strong> garantia de que erros de validação não apagam o que já foi digitado — evitando retrabalho severo para usuários com tremores (Roberto Lima).</li>
+                <li><strong>Erro 12 — Refluxo sem rolagem horizontal:</strong> remoção de largura mínima fixa nos cards e controle de zoom/escala garantindo <code>0</code> overflow horizontal em mobile (<code>375px</code>) e zoom <code>200%–300%</code>.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2>Comparação Ao Vivo: Aba 1 × Aba 2</h2>
+              <div class="comp-stack">
+                <div class="comp-item">
+                  <div class="comp-title">1. Erro 06 — Cadastro com erro (<code>cadastro.html</code>)</div>
+                  <div class="comp-line"><span class="badge-antes">ANTES · Aba 1</span><span class="comp-text">Digitar <strong>"Roberto Lima"</strong> e clicar em <em>Criar conta</em>: <code>form.reset()</code> limpa todo o campo digitado.</span></div>
+                  <div class="comp-line"><span class="badge-depois">DEPOIS · Aba 2</span><span class="comp-text">No mesmo envio inválido, <strong>"Roberto Lima"</strong> permanece intacto e o foco vai para o resumo clicável.</span></div>
+                </div>
+                <div class="comp-item">
+                  <div class="comp-title">2. Erro 12 — Tela de <code>375px</code> (<code>cursos.html</code>)</div>
+                  <div class="comp-line"><span class="badge-antes">ANTES · Aba 1</span><span class="comp-text">Card com <code>min-width: 520px</code> estoura a largura (<code>scrollWidth: 532px</code>) e gera barra horizontal embaixo.</span></div>
+                  <div class="comp-line"><span class="badge-depois">DEPOIS · Aba 2</span><span class="comp-text">Grid fluido em coluna única sem cortes nem rolagem horizontal (<code>360px ≤ 375px</code>).</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-cue">
+            <div class="demo-cue-left"><span class="live-dot">▶ AO VIVO</span> Demonstração · Vitor Emanuel</div>
+            <div class="demo-cue-right">Aba 1 → Aba 2 · cadastro.html e cursos.html (375px)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: PARTE 5 - MÁRCIO ROBERT -->
+      <section class="slide" data-slide="7">
+        <header class="slide-header">
+          <div class="slide-meta-row">
+            <span class="tag-pill">PARTE 5 DE 5 · MÁRCIO ROBERT</span>
+            <div class="header-badges">
+              <span class="wcag-badge">Erro 05 · WCAG 3.3.2</span>
+              <span class="wcag-badge">Erro 11 · WCAG 2.4.4</span>
+              <span class="wcag-badge">Extras 13–15</span>
+            </div>
+            <span class="slide-num">7 / 8</span>
+          </div>
+          <h1>Rótulos, Links Acessíveis, Aula Completa e Validação Integral</h1>
+        </header>
+
+        <div class="slide-body">
+          <div class="cols-2">
+            <div class="card">
+              <h2>Testagem Integral &amp; Conformidade Final</h2>
+              <ul class="feature-list">
+                <li><strong>Auditoria completa nas 7 telas:</strong> execução combinada de <code>axe-core</code> nos 3 temas (claro, escuro e alto contraste) com revisão manual de teclado, DOM e zoom.</li>
+                <li><strong>Erro 05 — Rótulos e segurança:</strong> restauração de <code>&lt;label for&gt;</code> visíveis em login/busca, <code>autocomplete</code> e envio <code>POST</code> simulado sem expor senha na URL.</li>
+                <li><strong>Erro 11 — Links distinguíveis e vivos:</strong> <code>aria-label</code> único nos cards/comprovantes, rota <code>?curso=...</code> e playlist dinâmica em <code>aula.js</code>.</li>
+                <li><strong>Extras 13–15:</strong> alerta <em>"Limpar busca"</em> corrigido, transcrição em <code>&lt;details&gt;</code>, acordeão da ementa e <code>role="img"</code> nas estrelas.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2>Comparação Ao Vivo: Aba 1 × Aba 2</h2>
+              <div class="comp-stack">
+                <div class="comp-item">
+                  <div class="comp-title">1. Login, busca e alerta preso (<code>login</code> / <code>cursos</code>)</div>
+                  <div class="comp-line"><span class="badge-antes">ANTES · Aba 1</span><span class="comp-text">Campos só com <code>placeholder</code> e caixa <em>"Limpar busca"</em> presa por conflito <code>d-flex + hidden</code>.</span></div>
+                  <div class="comp-line"><span class="badge-depois">DEPOIS · Aba 2</span><span class="comp-text"><code>&lt;label&gt;</code> visíveis, <code>autocomplete</code> e alerta exibido só quando a busca zera.</span></div>
+                </div>
+                <div class="comp-item">
+                  <div class="comp-title">2. Links genéricos no catálogo (<code>cursos.html</code>)</div>
+                  <div class="comp-line"><span class="badge-antes">ANTES · Aba 1</span><span class="comp-text">5 botões idênticos <em>"Acessar Curso"</em> apontando todos para <code>aula.html</code>.</span></div>
+                  <div class="comp-line"><span class="badge-depois">DEPOIS · Aba 2</span><span class="comp-text"><code>aria-label</code> único por curso e rota <code>?curso=...</code> correta.</span></div>
+                </div>
+                <div class="comp-item">
+                  <div class="comp-title">3. Aula completa → Certificado (<code>aula</code> → <code>conclusao</code> → <code>perfil</code>)</div>
+                  <div class="comp-line"><span class="badge-depois">DEPOIS · Aba 2</span><span class="comp-text">Playlist viva (<code>aria-current</code>), transcrição, acordeão e fluxo completo até o comprovante.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-cue">
+            <div class="demo-cue-left"><span class="live-dot">▶ AO VIVO</span> Demonstração · Márcio Robert</div>
+            <div class="demo-cue-right">Aba 1 → Aba 2 · login → cursos → aula → conclusao</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: RESULTADOS FINAIS & ENCERRAMENTO -->
+      <section class="slide" data-slide="8">
+        <header class="slide-header">
+          <div class="slide-meta-row">
+            <span class="tag-pill">ENCERRAMENTO · MÁRCIO ROBERT</span>
+            <span class="slide-num">8 / 8</span>
+          </div>
+          <h1>Resultados Finais, Lições Aprendidas e Transparência</h1>
+        </header>
+
+        <div class="slide-body">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-num">0</div>
+              <div class="kpi-label">Violações no <code>axe-core</code> em 21 execuções (7 telas × 3 temas)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num">0</div>
+              <div class="kpi-label">Sobreposições ou rolagem horizontal (até 300% zoom e 375px)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num">15 / 15</div>
+              <div class="kpi-label">Problemas diagnosticados, corrigidos e evidenciados</div>
+            </div>
+          </div>
+
+          <div class="cols-2">
+            <div class="card">
+              <h2>Lição Principal &amp; Próximos Passos</h2>
+              <ul class="feature-list">
+                <li><strong>Automação vs. Inspeção Manual:</strong> o <code>axe-core</code> detectou contraste insuficiente e ARIA inválido, mas <strong>não enxergou</strong> <code>placeholder</code> sem <code>&lt;label&gt;</code>, links idênticos nem ausência de transcrição — o teste manual foi decisivo.</li>
+                <li><strong>Evolução futura:</strong> integrar back-end real para matrículas e certificados, adotar vídeos próprios com legendas WebVTT e realizar testes com usuários reais com deficiência.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2>Transparência no Uso de IA (Seção 13)</h2>
+              <ul class="feature-list">
+                <li><strong>Escopo declarado:</strong> ferramentas de Inteligência Artificial (Google Gemini / Antigravity) foram usadas exclusivamente na <strong>criação da logo do TechFlow</strong> e como <strong>apoio na estruturação da documentação e ideias para apontar erros de acessibilidade</strong>.</li>
+                <li><strong>Validação integral:</strong> toda codificação final, auditoria no navegador, capturas de evidências e conferência dos resultados foram executadas e verificadas pela equipe.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="closing-bar">
+            <span>Obrigado pela atenção! Equipe TechFlow à disposição para perguntas.</span>
+            <span class="closing-repo">github.com/VitorLucas007/techflow</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <nav id="hud" aria-label="Controles da apresentação">
+    <button type="button" id="btn-prev" title="Slide anterior (←)" aria-label="Slide anterior">◀</button>
+    <span id="hud-counter">1 / 8</span>
+    <button type="button" id="btn-next" title="Próximo slide (→)" aria-label="Próximo slide">▶</button>
+    <button type="button" id="btn-fs" title="Tela cheia (F)" aria-label="Alternar tela cheia">⛶</button>
+  </nav>
+
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var deck = document.getElementById('deck');
+      var counter = document.getElementById('hud-counter');
+      var btnPrev = document.getElementById('btn-prev');
+      var btnNext = document.getElementById('btn-next');
+      var btnFs = document.getElementById('btn-fs');
+      var total = slides.length;
+      var index = 0;
+
+      function fitDeck() {
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var scale = Math.min(vw / 1280, vh / 720);
+        deck.style.transform = 'scale(' + scale + ')';
+      }
+
+      function show(nextIndex, updateHash) {
+        if (nextIndex < 0) nextIndex = 0;
+        if (nextIndex >= total) nextIndex = total - 1;
+        index = nextIndex;
+        slides.forEach(function (s, i) {
+          s.classList.toggle('active', i === index);
+        });
+        counter.textContent = (index + 1) + ' / ' + total;
+        if (updateHash !== false) {
+          history.replaceState(null, '', '#slide-' + (index + 1));
+        }
+      }
+
+      function readHash() {
+        var m = window.location.hash.match(/^#slide-(\d+)$/);
+        if (m) {
+          var n = parseInt(m[1], 10) - 1;
+          if (!isNaN(n)) return n;
+        }
+        return 0;
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(function () {});
+        } else {
+          document.exitFullscreen().catch(function () {});
+        }
+      }
+
+      btnPrev.addEventListener('click', function () { show(index - 1); });
+      btnNext.addEventListener('click', function () { show(index + 1); });
+      btnFs.addEventListener('click', toggleFullscreen);
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown' || ev.key === ' ' || ev.key === 'PageDown') {
+          ev.preventDefault();
+          show(index + 1);
+        } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp' || ev.key === 'PageUp') {
+          ev.preventDefault();
+          show(index - 1);
+        } else if (ev.key === 'Home') {
+          ev.preventDefault();
+          show(0);
+        } else if (ev.key === 'End') {
+          ev.preventDefault();
+          show(total - 1);
+        } else if (ev.key === 'f' || ev.key === 'F') {
+          ev.preventDefault();
+          toggleFullscreen();
+        }
+      });
+
+      window.addEventListener('resize', fitDeck);
+      window.addEventListener('hashchange', function () { show(readHash(), false); });
+
+      fitDeck();
+      show(readHash(), false);
+    })();
+  </script>
+</body>
+</html>
