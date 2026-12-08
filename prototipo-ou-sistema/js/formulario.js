@@ -31,6 +31,8 @@
 
             if (erros.length > 0) {
                 evento.preventDefault();
+                // Demonstração Erro 06: limpa os dados já digitados após erro de validação
+                form.reset();
                 mostrarResumo(form, erros);
                 return;
             }

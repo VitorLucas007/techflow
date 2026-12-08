@@ -245,3 +245,6 @@ html.a11y-menos-movimento .curso-card:hover, html.a11y-menos-movimento .curso-ca
     .curso-card:hover, .curso-card:focus-within { transform: none; }
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Demonstração Erro 12: largura mínima fixa causa rolagem horizontal em telas pequenas e zoom */
+.curso-card { min-width: 520px; }
